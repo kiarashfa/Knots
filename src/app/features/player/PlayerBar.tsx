@@ -28,6 +28,13 @@ export function PlayerBar({
   const s = useSyncExternalStore(player.subscribe, player.getSnapshot, player.getSnapshot);
   const time = Math.min(s.time, s.duration);
   const percent = (t: number) => `${(t / s.duration) * 100}%`;
+  // Each step's button is 24px wide (WCAG 2.2) and none overlaps its neighbour: a button that
+  // would sit closer than 24px to the one before is pushed right. The dot stays at the true time.
+  const hitLeft = steps.reduce<string[]>((lefts, step, i) => {
+    const at = percent(step.t);
+    lefts.push(i === 0 ? at : `max(${at}, calc(${lefts[i - 1]} + 24px))`);
+    return lefts;
+  }, []);
   useKeyboardShortcuts(player);
 
   return (
@@ -58,12 +65,13 @@ export function PlayerBar({
               <li key={step.t}>
                 <button
                   type="button"
-                  style={{ left: percent(step.t) }}
+                  style={{ left: hitLeft[i] }}
                   aria-label={`Step ${i + 1}: ${step.title}`}
                   title={step.title}
                   aria-current={i === s.step ? "step" : undefined}
                   onClick={() => player.seek(step.t)}
                 />
+                <span className={styles.dot} style={{ left: percent(step.t) }} aria-hidden="true" />
               </li>
             ))}
           </ol>

@@ -1,4 +1,5 @@
-# Packages allowed to run install scripts (they download their platform binaries).
+# Packages allowed to run install scripts: esbuild downloads its platform binary. workerd (pulled in by
+# the React Router dev tools, only used for Cloudflare) is not needed, so its script stays off.
 allowBuilds:
   esbuild: true
-  workerd: true
+  workerd: false

@@ -1,31 +1,34 @@
-// Shoots each knot's finished state: public/og/<id>.jpg, 1200×630, used as the share preview
-// (og:image) and the picker card. Needs the dev server: `pnpm dev`, then `pnpm thumbs` (or
-// `pnpm thumbs http://localhost:5177`; `--knot=<id>` shoots one knot, `--headed` shows the browser). Run it again after adding a knot or changing how one ends.
+// Shoots each knot's finished state: public/thumbs/<id>.jpg, 1200×630, used as the picker card
+// and the picture shown before the 3D view draws. Needs the dev server: `pnpm dev`, then `pnpm thumbs`
+// (or `pnpm thumbs http://localhost:5177/knots`; `--knot=<id>` shoots one knot, `--headed` shows the browser). Run it again after adding a knot or changing how one ends.
 import { mkdirSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
 const args = process.argv.slice(2);
 const flag = (name) => args.find((a) => a.startsWith(`--${name}`))?.split("=")[1] ?? false;
-const base = args.find((a) => !a.startsWith("--")) ?? "http://localhost:5173";
+// The site's address including its base path (no trailing slash).
+const base = args.find((a) => !a.startsWith("--")) ?? "http://localhost:5173/knots";
 const only = flag("knot"); // --knot=<id>: shoot just that knot
 const headed = args.includes("--headed"); // watch the browser draw
-const out = new URL("../public/og/", import.meta.url);
+const out = new URL("../public/thumbs/", import.meta.url);
 mkdirSync(out, { recursive: true });
 
 const browser = await chromium.launch({ headless: !headed });
 // Baking runs in a small window, which headless Chromium draws quickly in software; the shot is
 // taken in a big one (scene scale follows the window height), cropped 600×315 around the knot at
-// 2× pixels: the 1200×630 Open Graph size. The renderer caps its pixel ratio at 2.
+// 2× pixels: 1200×630. The renderer caps its pixel ratio at 2.
 const SMALL = { width: 400, height: 300 };
 const BIG = { width: 1200, height: 900 };
 // Knots too long for that crop: crop this many times wider and taller at fewer pixels per point,
 // so the picture is still 1200×630.
 const WIDE = { "daisy-chain": 1.6 };
 const index = await browser.newPage({ viewport: SMALL });
-await index.goto(base);
-// The home page's knot cards link to /knots/<id>/; some knots are linked more than once.
-const ids = await index.$$eval("a[href^='/knots/']", (links) => [
-  ...new Set(links.map((a) => decodeURIComponent(new URL(a.href).pathname.split("/")[2]))),
+await index.goto(`${base}/`);
+// The home page's knot cards link to <base>/knots/<id>/; some knots are linked more than once.
+const ids = await index.$$eval("a[href*='/knots/knots/']", (links) => [
+  ...new Set(
+    links.map((a) => decodeURIComponent(new URL(a.href).pathname.split("/").filter(Boolean).pop())),
+  ),
 ]);
 
 await index.close();

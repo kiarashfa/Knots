@@ -1,12 +1,19 @@
 import type { MetaDescriptor } from "react-router";
 import type { KnotDef } from "../../engine/knots/types";
-import { SITE_DESCRIPTION, SITE_NAME, absoluteUrl, knotImagePath, knotPath } from "./site";
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SOCIAL_IMAGE,
+  absoluteUrl,
+  knotImagePath,
+  knotPath,
+} from "./site";
 
-/** Title, description, canonical link and share preview (Open Graph, Twitter) for a knot's page. */
+/** Title, description, canonical link and share preview (Open Graph, Twitter) for a knot's page. Every page shares the site's one banner. */
 export function knotMeta(knot: KnotDef): MetaDescriptor[] {
   const title = `${knot.name} · ${SITE_NAME}`;
   const url = absoluteUrl(knotPath(knot.id));
-  const image = absoluteUrl(knotImagePath(knot.id));
+  const image = absoluteUrl(SOCIAL_IMAGE);
   return [
     { title },
     { name: "description", content: knot.summary },
@@ -17,17 +24,19 @@ export function knotMeta(knot: KnotDef): MetaDescriptor[] {
     { property: "og:description", content: knot.summary },
     { property: "og:url", content: url },
     { property: "og:image", content: image },
-    { property: "og:image:width", content: "1200" },
-    { property: "og:image:height", content: "630" },
-    { property: "og:image:alt", content: `A finished ${knot.name.toLowerCase()}` },
+    { property: "og:image:width", content: "1280" },
+    { property: "og:image:height", content: "640" },
+    { property: "og:image:type", content: "image/jpeg" },
+    { property: "og:image:alt", content: `${SITE_NAME}: ${SITE_DESCRIPTION}` },
     { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:image", content: image },
     {
       "script:ld+json": {
         "@context": "https://schema.org",
         "@type": "HowTo",
         name: `How to tie a ${knot.name.toLowerCase()}`,
         description: knot.summary,
-        image: image,
+        image: absoluteUrl(knotImagePath(knot.id)),
         step: knot.steps.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s.title })),
       },
     },

@@ -3,16 +3,15 @@ import { Link } from "react-router";
 import { knots } from "../../engine/knots";
 import { Player } from "../../engine/playback/player";
 import { KnotGrid } from "../features/picker";
-import { StargazerStrip } from "../features/stargazers";
 import { knotPhysics } from "../../engine/sim/rope";
-import { REPO_URL, STARGAZERS_DATA, knotPath } from "../shared/site";
+import { knotPath } from "../shared/site";
 import { SiteFooter, SiteHeader } from "../shared/ui/SiteChrome";
 import { KnotStage } from "./KnotStage";
 import styles from "./HomeScreen.module.css";
 
 const first = knots[0];
 
-/** The front page: a live knot to watch, then every knot by the job it does, then the stargazer rope. */
+/** The front page: a live knot to watch, then every knot by the job it does. */
 export function HomeScreen() {
   const [player] = useState(() => Player.forKnot(first));
   return (
@@ -44,7 +43,6 @@ export function HomeScreen() {
           />
         </section>
         <KnotGrid knots={knots} />
-        <StargazerStrip src={STARGAZERS_DATA} repoUrl={REPO_URL} />
       </main>
       <SiteFooter />
     </div>

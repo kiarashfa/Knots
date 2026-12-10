@@ -1,0 +1,14 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "endOfLine": "lf",
+  "ignorePatterns": [
+    "build",
+    "tools/out",
+    "public",
+    "pnpm-lock.yaml",
+    "LICENSE",
+    "tests/e2e/standards",
+    "scripts/brand/brand.ts",
+    "scripts/brand/fonts"
+  ]
+}

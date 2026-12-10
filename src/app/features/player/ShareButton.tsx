@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { absoluteUrl } from "../../shared/site";
+import { SITE_NAME, absoluteUrl } from "../../shared/site";
 import { CheckIcon, ShareIcon } from "../../shared/ui/icons";
 import styles from "./player.module.css";
 
@@ -12,7 +12,7 @@ export function ShareButton({ name, path }: { name: string; path: string }) {
     try {
       if (navigator.share && matchMedia("(pointer: coarse)").matches) {
         await navigator.share({
-          title: `${name} · Knots Made Easy`,
+          title: `${name} · ${SITE_NAME}`,
           text: `${name}, step by step`,
           url,
         });

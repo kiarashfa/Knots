@@ -8,7 +8,7 @@ import { PlayerBar, ShareButton } from "../features/player";
 import { Tuner, type physicsFromParams } from "../features/tuner";
 import { ResetViewButton, ViewerCanvas, type StartViewer } from "../features/viewer";
 import { ExpandIcon } from "../shared/ui/icons";
-import { knotImagePath, knotPath } from "../shared/site";
+import { assetPath, knotImagePath, knotPath } from "../shared/site";
 import styles from "./KnotStage.module.css";
 
 /** One knot's live view with its player bar. Remount (key) it to start another knot. */
@@ -37,7 +37,7 @@ export function KnotStage({
 
   return (
     <div className={`${styles.stage} ${className ?? ""}`}>
-      <ViewerCanvas poster={knotImagePath(knot.id)} start={start} onViewer={setViewer} />
+      <ViewerCanvas poster={assetPath(knotImagePath(knot.id))} start={start} onViewer={setViewer} />
       <span className={styles.hint}>Drag to turn · scroll or pinch to zoom</span>
       {onToggleWide && (
         <button

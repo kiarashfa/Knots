@@ -30,10 +30,10 @@ export function SiteFooter() {
     <footer className={styles.footer}>
       <p className={styles.maker}>
         Built by{" "}
-        <a className={styles.u} href="https://x.com/bazc78" target="_blank" rel="noopener">
-          @bazc78
-        </a>{" "}
-        and contributors. Want a knot added?{" "}
+        <a className={styles.u} href="https://github.com/kiarashfa" target="_blank" rel="noopener">
+          Kiarash Farajzadehahary
+        </a>
+        . Want a knot added?{" "}
         <a className={styles.u} href={`${REPO_URL}/issues`} target="_blank" rel="noopener">
           Open an issue
         </a>
@@ -55,7 +55,7 @@ export function SiteFooter() {
         <span className={styles.gap} aria-hidden="true">
           ·
         </span>
-        Free and open source
+        Free, without ads, and no signup
       </p>
     </footer>
   );

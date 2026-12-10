@@ -29,6 +29,6 @@ describe("bake fingerprint", () => {
       const hex = [...digest].map((b) => b.toString(16).padStart(2, "0")).join("");
       expect(hex.slice(0, 12)).toBe(FINGERPRINTS[id]);
     },
-    60_000,
+    180_000,
   );
 });

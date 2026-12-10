@@ -1,16 +1,78 @@
 .page {
   display: grid;
-  place-content: center;
-  height: 100dvh;
-  padding: 16px;
-  text-align: center;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 80px);
+  align-items: center;
+  max-width: 1200px;
+  min-height: min(560px, 70dvh);
+  margin: 0 auto;
 }
 
-.page h1 {
-  margin: 0 0 8px;
-  font-size: 28px;
+.text {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  min-width: 0;
 }
 
-.page a {
+.code {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.14em;
   color: var(--accent);
+}
+
+.text h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.lead {
+  margin: 0;
+  max-width: 30em;
+  color: var(--muted);
+}
+
+.lead a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+}
+
+.back {
+  font-weight: 650;
+  color: var(--accent);
+}
+
+.back span {
+  display: inline-block;
+  transition: transform 200ms;
+}
+
+.back:hover span {
+  transform: translateX(4px);
+}
+
+.art {
+  width: 100%;
+  max-width: 460px;
+  height: auto;
+  justify-self: center;
+}
+
+@media (max-width: 800px) {
+  .page {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .art {
+    max-width: 320px;
+    grid-row: 1;
+  }
 }

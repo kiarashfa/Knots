@@ -1,4 +1,5 @@
 import {
+  Link,
   Links,
   Meta,
   Outlet,
@@ -6,8 +7,9 @@ import {
   ScrollRestoration,
   isRouteErrorResponse,
 } from "react-router";
-import { SITE_DESCRIPTION, SITE_NAME } from "./shared/site";
-import { THEME_SCRIPT } from "./shared/ui/ThemeToggle";
+import "@fontsource-variable/schibsted-grotesk/wght.css";
+import { SITE_DESCRIPTION, SITE_NAME, assetPath } from "./shared/site";
+import { THEME_COLOR, THEME_SCRIPT } from "./shared/ui/ThemeToggle";
 import "./styles/global.css";
 import type { Route } from "./+types/root";
 
@@ -17,7 +19,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#ece7de" />
+        <link rel="icon" href={assetPath("favicon.ico")} sizes="32x32" />
+        <link rel="icon" href={assetPath("favicon.svg")} type="image/svg+xml" />
+        <link rel="apple-touch-icon" href={assetPath("apple-touch-icon.png")} />
+        <link rel="manifest" href={assetPath("site.webmanifest")} />
+        <meta name="theme-color" content={THEME_COLOR.dark} media="(prefers-color-scheme: dark)" />
+        <meta
+          name="theme-color"
+          content={THEME_COLOR.light}
+          media="(prefers-color-scheme: light)"
+        />
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <Meta />
         <Links />
@@ -30,15 +41,6 @@ export function Layout({ children }: { children: React.ReactNode }) {
     </html>
   );
 }
-
-export const links = () => [
-  { rel: "preconnect", href: "https://fonts.googleapis.com" },
-  { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-  {
-    rel: "stylesheet",
-    href: "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..800&display=swap",
-  },
-];
 
 export const meta = () => [
   { title: SITE_NAME },
@@ -61,7 +63,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
     >
       <h1>{message}</h1>
       <p>
-        <a href="/">Back to the knots</a>
+        <Link to="/">Back to the knots</Link>
       </p>
     </main>
   );

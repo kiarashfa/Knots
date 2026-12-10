@@ -13,15 +13,16 @@
     "noUnusedParameters": true,
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "noEmit": true
   },
   "include": [
     ".react-router/types/**/*",
     "src",
-    "e2e",
+    "tests",
+    "scripts/brand/*.ts",
     "tools/*.ts",
-    "playwright.config.ts",
     "react-router.config.ts",
     "vite.config.ts"
   ]

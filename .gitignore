@@ -1,9 +1,16 @@
 node_modules
-test-results
-playwright-report
 .DS_Store
-tools/out
 build
 .react-router
-.wrangler
-videos
+tools/out
+
+# Browser test output
+tests/e2e/.results/
+tests/e2e/.report/
+test-results
+playwright-report
+
+# Local only: private notes and the assistant's settings
+.internal/
+.claude/
+.env

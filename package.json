@@ -1,24 +1,28 @@
 {
-  "name": "knots-made-easy",
+  "name": "knots",
+  "version": "1.0.0",
   "private": true,
-  "license": "MIT",
+  "description": "See how knots are tied, step by step, with a physically simulated rope.",
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "scripts": {
     "dev": "react-router dev",
     "build": "react-router typegen && tsc --noEmit && react-router build",
+    "preview": "node tests/e2e/standards/serve.mjs build/client /knots/ 4173",
+    "check": "pnpm typecheck && pnpm lint && pnpm format:check",
     "typecheck": "react-router typegen && tsc --noEmit",
-    "preview": "wrangler pages dev",
-    "deploy:pages": "pnpm build && wrangler pages deploy --branch main",
-    "deploy:pages:preview": "pnpm build && wrangler pages deploy --branch preview",
     "lint": "oxlint",
     "format": "oxfmt",
+    "format:check": "oxfmt --check",
     "test": "vitest run",
-    "test:e2e": "playwright test",
+    "test:e2e": "playwright test --config tests/e2e/playwright.config.ts",
+    "brand": "node scripts/brand/brand.ts",
+    "brand:icons": "node scripts/brand/icons.mjs",
     "thumbs": "node tools/thumbs.mjs",
-    "baked": "vite tools --port 5178",
-    "film": "node tools/film.mjs"
+    "baked": "vite tools --port 5178"
   },
   "dependencies": {
+    "@fontsource-variable/schibsted-grotesk": "^5.3.1",
     "isbot": "^5",
     "lucide-react": "^1.70.0",
     "react": "^19.3.1",
@@ -27,7 +31,8 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.0",
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
     "@react-router/dev": "^8.5.1",
     "@react-router/node": "^8.5.1",
     "@testing-library/react": "^16.3.3",
@@ -39,12 +44,12 @@
     "jsdom": "^31.0.0",
     "oxfmt": "^0.77.0",
     "oxlint": "^1.92.0",
+    "playwright-core": "1.65.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.6",
-    "vitest": "^5.1.0",
-    "wrangler": "^4.158.0"
+    "vitest": "^5.1.0"
   },
   "engines": {
-    "node": ">=22.22"
+    "node": ">=26"
   }
 }

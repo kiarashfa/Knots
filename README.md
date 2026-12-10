@@ -1,50 +1,36 @@
-# Knots Made Easy
+<p>
+  <a href="https://kiarashfa.github.io/knots/">
+    <img src="public/og-image.jpg" alt="Knots Made Easy: Watch each knot tie itself." width="100%">
+  </a>
+</p>
 
-See how knots are tied, step by step, with a physically simulated rope.
+<div align="center">
 
-**[knots-made-easy.pages.dev](https://knots-made-easy.pages.dev)**
+[![Live site](https://img.shields.io/badge/Live_site-kiarashfa.github.io%2Fknots-e6c48f?style=for-the-badge)](https://kiarashfa.github.io/knots/) [![Donate with PayPal](https://img.shields.io/badge/Donate_on_PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=S3BD5XFBMMWSJ) [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/kiarashfa)
 
-## Knots
+![Website status](https://img.shields.io/website?url=https%3A%2F%2Fkiarashfa.github.io%2Fknots%2F&label=website&style=flat) ![Deployment](https://img.shields.io/github/deployments/kiarashfa/knots/github-pages?style=flat) ![Last commit](https://img.shields.io/github/last-commit/kiarashfa/knots?style=flat) ![Commit activity](https://img.shields.io/github/commit-activity/y/kiarashfa/knots?style=flat) ![Created](https://img.shields.io/github/created-at/kiarashfa/knots?style=flat) ![Stars](https://img.shields.io/github/stars/kiarashfa/knots?style=flat)
 
-<table>
-  <tr>
-    <td align="center"><a href="https://knots-made-easy.pages.dev/knots/overhand/"><img src="public/og/overhand.jpg" width="260" alt="Overhand knot"><br>Overhand knot</a></td>
-    <td align="center"><a href="https://knots-made-easy.pages.dev/knots/slip-knot/"><img src="public/og/slip-knot.jpg" width="260" alt="Slip knot"><br>Slip knot</a></td>
-    <td align="center"><a href="https://knots-made-easy.pages.dev/knots/figure-eight/"><img src="public/og/figure-eight.jpg" width="260" alt="Figure-eight knot"><br>Figure-eight knot</a></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://knots-made-easy.pages.dev/knots/bowline/"><img src="public/og/bowline.jpg" width="260" alt="Bowline"><br>Bowline</a></td>
-    <td align="center"><a href="https://knots-made-easy.pages.dev/knots/clove-hitch/"><img src="public/og/clove-hitch.jpg" width="260" alt="Clove hitch"><br>Clove hitch</a></td>
-    <td align="center"><a href="https://knots-made-easy.pages.dev/knots/zeppelin/"><img src="public/og/zeppelin.jpg" width="260" alt="Zeppelin bend"><br>Zeppelin bend</a></td>
-  </tr>
-  <tr>
-    <td align="center"><a href="https://knots-made-easy.pages.dev/knots/square-knot/"><img src="public/og/square-knot.jpg" width="260" alt="Square knot"><br>Square knot</a></td>
-    <td align="center"><a href="https://knots-made-easy.pages.dev/knots/poachers-knot/"><img src="public/og/poachers-knot.jpg" width="260" alt="Poacher's knot"><br>Poacher's knot</a></td>
-    <td align="center"><a href="https://knots-made-easy.pages.dev/knots/daisy-chain/"><img src="public/og/daisy-chain.jpg" width="260" alt="Daisy chain"><br>Daisy chain</a></td>
-  </tr>
-  <tr>
-    <td align="center">🪢<br><b>More knots are being tied</b><br>Star the repo to see them first</td>
-  </tr>
-</table>
+</div>
 
-## The stargazer rope
+**Knots Made Easy** shows how knots are tied, step by step, on a rope that is simulated instead of animated. Pick a knot, watch it tie itself in 3D, and turn, pause or scrub it until each move makes sense.
 
-Every GitHub star ties a knot. Star the repo and your face joins the rope.
+Ten everyday knots are grouped by the job they do: stopping a rope from slipping, making a loop, tying to a post, joining two ropes and tidying a rope. Each one has a live view you can drag and zoom, a list of steps you can jump between, what the knot is good for, and related knots to try next. A playground lets you put hands on the rope and tie one of your own. There is nothing to install and nothing to sign up for.
 
-[![The stargazer rope](.github/stargazer-rope-c126dab6.svg)](https://knots-made-easy.pages.dev/#stargazers)
+Under the hood, it is built with React, React Router and three.js, with no physics library. The rope is a position-based rod simulation that runs in a Web Worker while you watch, and invisible "hands" pull a few points along authored paths while physics does the rest: sagging, friction, collisions and cinching. The pages are prerendered to plain HTML and served by GitHub Pages. A fingerprint test of every knot and a browser test suite guard the result.
 
-## Run it
+## License and credits
 
-Needs Node 22.22+ and pnpm.
+The code is released under the [KFA Source-Available License 1.0](LICENSE). It is **source-available, not open source**: you can read it, fork it and run it privately, but deploying it, modifying it and commercial use need written permission.
 
-```bash
-pnpm install
-pnpm dev
-```
+Forked from [Knots Made Easy](https://github.com/behnamazimi/knots) by [behnamazimi](https://github.com/behnamazimi): the code up to that fork stays under its original MIT license, and everything built since is under the KFA license.
 
-React, React Router and three.js, no physics library. [AGENTS.md](AGENTS.md) explains how it fits
-together and how to add a knot.
+Third-party software, data and media are credited in [THIRD_PARTY.md](THIRD_PARTY.md).
 
-## License
+> [!NOTE]
+> This is a learning aid, not a safety manual. Real rope differs from the simulated one, so practise with real rope and check any knot by hand before you rely on it.
 
-[MIT](LICENSE)
+---
+
+© 2026 Kiarash Farajzadehahary.
+
+Made with ❤️ for anyone who has ever stared at a tangle.

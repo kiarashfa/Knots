@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router";
 import type { KnotDef } from "../../../engine/knots/types";
 import { JOBS, KNOT_INFO } from "../../shared/knotInfo";
-import { knotImagePath, knotPath } from "../../shared/site";
+import { assetPath, knotImagePath, knotPath } from "../../shared/site";
 import { PlayIcon } from "../../shared/ui/icons";
 import styles from "./grid.module.css";
 
@@ -30,7 +30,7 @@ export function KnotGrid({ knots }: { knots: KnotDef[] }) {
           >
             <div className={styles.img}>
               <img
-                src={knotImagePath(k.id)}
+                src={assetPath(knotImagePath(k.id))}
                 alt={`${k.name}, finished`}
                 width={1200}
                 height={630}
