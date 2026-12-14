@@ -4,14 +4,14 @@
 // icon-maskable-512.png. PNGs are drawn by Google Chrome (set CHROME_PATH to use another binary).
 // The page ground and the manifest colours are in src/app/shared/ui/ThemeToggle.tsx (THEME_COLOR)
 // and public/site.webmanifest: change them together.
-import { mkdirSync, writeFileSync } from "node:fs";
-import { dirname, resolve } from "node:path";
-import { fileURLToPath } from "node:url";
-import { chromium } from "playwright-core";
-import { GROUND, markElements } from "./mark.mjs";
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { chromium } from 'playwright-core';
+import { GROUND, markElements } from './mark.mjs';
 
-const root = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
-const out = (file) => resolve(root, "public", file);
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const out = (file) => resolve(root, 'public', file);
 
 /** The icon as SVG: a 64 x 64 tile with the knot. `round` rounds the corners; `fit` scales the knot. */
 function icon({ round, fit = 1 }) {
@@ -20,13 +20,13 @@ function icon({ round, fit = 1 }) {
   const body = markElements({ radius: k, width, outline: 1.7 * fit });
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">` +
-    `<rect width="64" height="64"${round ? ' rx="14"' : ""} fill="${GROUND}"/>` +
+    `<rect width="64" height="64"${round ? ' rx="14"' : ''} fill="${GROUND}"/>` +
     `<g transform="translate(32 32)">${body}</g></svg>`
   );
 }
 
 const browser = await chromium.launch(
-  process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chrome" },
+  process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' },
 );
 const page = await (await browser.newContext()).newPage();
 async function png(svg, size, transparent = false) {
@@ -34,7 +34,7 @@ async function png(svg, size, transparent = false) {
   await page.setContent(
     `<style>html,body{margin:0;background:transparent}svg{display:block;width:${size}px;height:${size}px}</style>${svg}`,
   );
-  return page.screenshot({ type: "png", omitBackground: transparent });
+  return page.screenshot({ type: 'png', omitBackground: transparent });
 }
 
 /** A .ico holding PNG frames (supported by every browser since Windows Vista). */
@@ -58,25 +58,25 @@ function ico(frames) {
 }
 
 try {
-  mkdirSync(out("."), { recursive: true });
+  mkdirSync(out('.'), { recursive: true });
   const rounded = icon({ round: true });
   const square = icon({ round: false });
-  writeFileSync(out("favicon.svg"), rounded + "\n");
+  writeFileSync(out('favicon.svg'), rounded + '\n');
   writeFileSync(
-    out("favicon.ico"),
+    out('favicon.ico'),
     ico(
       await Promise.all(
         [16, 32, 48].map(async (size) => ({ size, data: await png(rounded, size, true) })),
       ),
     ),
   );
-  writeFileSync(out("apple-touch-icon.png"), await png(square, 180));
-  writeFileSync(out("icon-192.png"), await png(square, 192));
-  writeFileSync(out("icon-512.png"), await png(square, 512));
+  writeFileSync(out('apple-touch-icon.png'), await png(square, 180));
+  writeFileSync(out('icon-192.png'), await png(square, 192));
+  writeFileSync(out('icon-512.png'), await png(square, 512));
   // Maskable: full bleed, everything important inside the central 80 % circle.
-  writeFileSync(out("icon-maskable-512.png"), await png(icon({ round: false, fit: 0.8 }), 512));
+  writeFileSync(out('icon-maskable-512.png'), await png(icon({ round: false, fit: 0.8 }), 512));
   console.log(
-    "brand:icons: wrote favicon.svg, favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-512.png in public/",
+    'brand:icons: wrote favicon.svg, favicon.ico, apple-touch-icon.png, icon-192.png, icon-512.png, icon-maskable-512.png in public/',
   );
 } finally {
   await browser.close();

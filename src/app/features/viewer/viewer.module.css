@@ -23,7 +23,7 @@
   transition: opacity 350ms ease;
 }
 
-.poster[data-hidden="true"] {
+.poster[data-hidden='true'] {
   opacity: 0;
 }
 

@@ -1,14 +1,14 @@
 <p>
-  <a href="https://kiarashfa.github.io/knots/">
+  <a href="https://kiarashfa.github.io/Knots/">
     <img src="public/og-image.jpg" alt="Knots Made Easy: Watch each knot tie itself." width="100%">
   </a>
 </p>
 
 <div align="center">
 
-[![Live site](https://img.shields.io/badge/Live_site-kiarashfa.github.io%2Fknots-e6c48f?style=for-the-badge)](https://kiarashfa.github.io/knots/) [![Donate with PayPal](https://img.shields.io/badge/Donate_on_PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=S3BD5XFBMMWSJ) [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/kiarashfa)
+[![Live site](https://img.shields.io/badge/Live_site-kiarashfa.github.io%2FKnots-e6c48f?style=for-the-badge)](https://kiarashfa.github.io/Knots/) [![Donate with PayPal](https://img.shields.io/badge/Donate_on_PayPal-00457C?style=for-the-badge&logo=paypal&logoColor=white)](https://www.paypal.com/donate/?hosted_button_id=S3BD5XFBMMWSJ) [![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black)](https://www.buymeacoffee.com/kiarashfa)
 
-![Website status](https://img.shields.io/website?url=https%3A%2F%2Fkiarashfa.github.io%2Fknots%2F&label=website&style=flat) ![Deployment](https://img.shields.io/github/deployments/kiarashfa/knots/github-pages?style=flat) ![Last commit](https://img.shields.io/github/last-commit/kiarashfa/knots?style=flat) ![Commit activity](https://img.shields.io/github/commit-activity/y/kiarashfa/knots?style=flat) ![Created](https://img.shields.io/github/created-at/kiarashfa/knots?style=flat) ![Stars](https://img.shields.io/github/stars/kiarashfa/knots?style=flat)
+![Website status](https://img.shields.io/website?url=https%3A%2F%2Fkiarashfa.github.io%2FKnots%2F&label=website&style=flat) ![Deployment](https://img.shields.io/github/deployments/kiarashfa/Knots/github-pages?style=flat) ![Last commit](https://img.shields.io/github/last-commit/kiarashfa/Knots?style=flat) ![Commit activity](https://img.shields.io/github/commit-activity/y/kiarashfa/Knots?style=flat) ![Created](https://img.shields.io/github/created-at/kiarashfa/Knots?style=flat) ![Stars](https://img.shields.io/github/stars/kiarashfa/Knots?style=flat)
 
 </div>
 

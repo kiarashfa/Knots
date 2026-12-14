@@ -1,4 +1,4 @@
-import type { KnotDef } from "./types";
+import type { KnotDef } from './types';
 
 // A rail runs along x at z = 0, raised on two supports so rope can pass under it; the camera looks
 // from +z, so the near side (+z) is the bottom of the screen. The standing part lies straight on the
@@ -12,10 +12,10 @@ const TOP = RAIL_Y + RAIL + R; // centre height of rope lying on the rail
 const SPAN = 0.4; // the supports stand at x = ±SPAN
 
 export const cloveHitch: KnotDef = {
-  id: "clove-hitch",
-  name: "Clove hitch – rope end",
+  id: 'clove-hitch',
+  name: 'Clove hitch – rope end',
   summary:
-    "Ties a rope to a rail or post quickly. Easy to adjust, but it can slip when the load turns the rail.",
+    'Ties a rope to a rail or post quickly. Easy to adjust, but it can slip when the load turns the rail.',
   ropes: [
     {
       length: 1.079,
@@ -38,19 +38,19 @@ export const cloveHitch: KnotDef = {
     },
   ],
   props: [
-    { kind: "cylinder", a: [-SPAN - 0.03, RAIL_Y, 0], b: [SPAN + 0.03, RAIL_Y, 0], radius: RAIL },
-    { kind: "cylinder", a: [-SPAN, 0, 0], b: [-SPAN, RAIL_Y, 0], radius: RAIL },
-    { kind: "cylinder", a: [SPAN, 0, 0], b: [SPAN, RAIL_Y, 0], radius: RAIL },
+    { kind: 'cylinder', a: [-SPAN - 0.03, RAIL_Y, 0], b: [SPAN + 0.03, RAIL_Y, 0], radius: RAIL },
+    { kind: 'cylinder', a: [-SPAN, 0, 0], b: [-SPAN, RAIL_Y, 0], radius: RAIL },
+    { kind: 'cylinder', a: [SPAN, 0, 0], b: [SPAN, RAIL_Y, 0], radius: RAIL },
   ],
   duration: 9.2,
   steps: [
-    { t: 0, title: "Lay the rope over the rail" },
-    { t: 0.4, title: "Bring the end round and under the rail" },
-    { t: 2.6, title: "Cross over the standing part" },
-    { t: 4.0, title: "Round the rail again" },
-    { t: 5.4, title: "Tuck the end under the crossing" },
-    { t: 6.8, title: "Pull both ends to tighten" },
-    { t: 8.4, title: "Done: a clove hitch" },
+    { t: 0, title: 'Lay the rope over the rail' },
+    { t: 0.4, title: 'Bring the end round and under the rail' },
+    { t: 2.6, title: 'Cross over the standing part' },
+    { t: 4.0, title: 'Round the rail again' },
+    { t: 5.4, title: 'Tuck the end under the crossing' },
+    { t: 6.8, title: 'Pull both ends to tighten' },
+    { t: 8.4, title: 'Done: a clove hitch' },
   ],
   guides: [
     // Holds the standing part just short of the rail while the end goes round.

@@ -2,10 +2,12 @@
 // The curve is sampled, crossings are found, and the strand that goes over at each crossing is
 // drawn a second time on top with a gap-coloured outline, which reads as over and under.
 
+import { gold, goldShade } from './palette.mjs';
+
 /** Ground of the dark theme: the tile of every icon and the gap colour at crossings. */
-export const GROUND = "#14171c";
+export const GROUND = '#14171c';
 /** Rope tones, light to dark, for the fill gradient. */
-export const ROPE = ["#ecca94", "#c99f66"];
+export const ROPE = [gold, goldShade];
 
 const N = 900;
 
@@ -50,9 +52,9 @@ const path = (pts, from, to, closed) => {
   const parts = [];
   for (let k = from; k <= to + STEP - 1; k += STEP) {
     const [x, y] = pts[((Math.min(k, to) % N) + N) % N];
-    parts.push(`${k === from ? "M" : "L"}${fmt(x)} ${fmt(y)}`);
+    parts.push(`${k === from ? 'M' : 'L'}${fmt(x)} ${fmt(y)}`);
   }
-  return parts.join("") + (closed ? "Z" : "");
+  return parts.join('') + (closed ? 'Z' : '');
 };
 
 /**
@@ -84,7 +86,7 @@ export function trefoil(radius, width, reachOver) {
 }
 
 /** The knot as SVG elements (no wrapper) in a box that goes from -half to +half on both axes. */
-export function markElements({ radius, width, gradientId = "rope", outline = 3, ground = GROUND }) {
+export function markElements({ radius, width, gradientId = 'rope', outline = 3, ground = GROUND }) {
   // An over-pass reaches past the strand it crosses by that strand's half width and the gap.
   const { base, overs } = trefoil(radius, width, width / 2 + outline + 0.4);
   const attrs = 'fill="none" stroke-linejoin="round"';
@@ -97,6 +99,6 @@ export function markElements({ radius, width, gradientId = "rope", outline = 3, 
     `<defs><linearGradient id="${gradientId}" gradientUnits="userSpaceOnUse" x1="${fmt(-reach)}" y1="${fmt(-reach)}" x2="${fmt(reach)}" y2="${fmt(reach)}">` +
     `<stop offset="0" stop-color="${ROPE[0]}"/><stop offset="1" stop-color="${ROPE[1]}"/></linearGradient></defs>` +
     rope(base) +
-    overs.map(rope).join("")
+    overs.map(rope).join('')
   );
 }

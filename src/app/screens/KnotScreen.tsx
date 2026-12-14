@@ -1,13 +1,13 @@
-import { flushSync } from "react-dom";
-import { useState, useSyncExternalStore } from "react";
-import { Link, useSearchParams } from "react-router";
-import { knots } from "../../engine/knots";
-import type { KnotDef } from "../../engine/knots/types";
-import { Player } from "../../engine/playback/player";
-import { knotPhysics } from "../../engine/sim/rope";
-import { physicsFromParams } from "../features/tuner";
-import { KNOT_INFO } from "../shared/knotInfo";
-import { REPO_URL, knotPath } from "../shared/site";
+import { flushSync } from 'react-dom';
+import { useState, useSyncExternalStore } from 'react';
+import { Link, useSearchParams } from 'react-router';
+import { knots } from '../../engine/knots';
+import type { KnotDef } from '../../engine/knots/types';
+import { Player } from '../../engine/playback/player';
+import { knotPhysics } from '../../engine/sim/rope';
+import { physicsFromParams } from '../features/tuner';
+import { KNOT_INFO } from '../shared/knotInfo';
+import { REPO_URL, knotPath } from '../shared/site';
 import {
   ArrowRightIcon,
   CheckIcon,
@@ -15,10 +15,10 @@ import {
   InfoIcon,
   ListIcon,
   WarningIcon,
-} from "../shared/ui/icons";
-import { SiteFooter, SiteHeader, linkClass } from "../shared/ui/SiteChrome";
-import { KnotStage } from "./KnotStage";
-import styles from "./KnotScreen.module.css";
+} from '../shared/ui/icons';
+import { SiteFooter, SiteHeader, linkClass } from '../shared/ui/SiteChrome';
+import { KnotStage } from './KnotStage';
+import styles from './KnotScreen.module.css';
 
 /** A knot's whole page: the sticky live view beside its name, uses, steps and related knots. */
 export function KnotScreen({ knot }: { knot: KnotDef }) {
@@ -50,7 +50,7 @@ function Session({
     <div className="site">
       <SiteHeader />
       <main className={styles.page}>
-        <div className={`${styles.cols} ${wide ? styles.wideCols : ""}`}>
+        <div className={`${styles.cols} ${wide ? styles.wideCols : ''}`}>
           <article className={styles.article}>
             <Link className={styles.back} to="/">
               <ChevronLeftIcon />
@@ -60,10 +60,10 @@ function Session({
             <p className={styles.lead}>{knot.summary}</p>
             <dl className={styles.facts}>
               {[
-                ["Type", info.type],
-                ["Steps", String(knot.steps.length)],
-                ["Time", `${Math.round(knot.duration * 10) / 10} s`],
-                ["Ropes", String(knot.ropes.length)],
+                ['Type', info.type],
+                ['Steps', String(knot.steps.length)],
+                ['Time', `${Math.round(knot.duration * 10) / 10} s`],
+                ['Ropes', String(knot.ropes.length)],
               ].map(([k, v]) => (
                 <div key={k}>
                   <dt>{k}</dt>
@@ -121,7 +121,7 @@ function Session({
               </p>
               <p className={styles.small}>
                 Written for this site and not yet checked against a published knot reference. Spot a
-                mistake?{" "}
+                mistake?{' '}
                 <a
                   className={linkClass}
                   href={`${REPO_URL}/blob/main/src/engine/knots/${knot.id}.ts`}
@@ -155,7 +155,7 @@ function StepList({ knot, player }: { knot: KnotDef; player: Player }) {
   return (
     <ol className={`${styles.list} ${styles.steps}`}>
       {knot.steps.map((s, i) => (
-        <li key={s.t} aria-current={i === step ? "step" : undefined}>
+        <li key={s.t} aria-current={i === step ? 'step' : undefined}>
           <button
             type="button"
             onClick={() => {

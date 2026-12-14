@@ -1,5 +1,13 @@
 /* Design tokens and base element styles; everything else lives in each component's CSS module. */
 :root {
+  /* Brand palette: the only place these colors are written. The site, the player, the cookie bar
+     and the icon and banner scripts (scripts/brand/palette.mjs reads this file) all take them
+     from here. Primary is gold, secondary is blue. */
+  --gold: #ecca94; /* the favicon rope, light tone: primary on dark */
+  --gold-shade: #c99f66; /* the favicon rope, darker tone */
+  --gold-ink: #8f6422; /* gold darkened to read as text and lines on the light page */
+  --blue: #2f5fb3; /* secondary on light surfaces */
+  --blue-light: #8fb0ee; /* secondary on dark surfaces */
   --ink: #23201c;
   --muted: #6d665c;
   --paper: #fffdf9;
@@ -12,7 +20,12 @@
   --shadow: 0 12px 32px -16px rgb(35 32 28 / 0.35);
   --shadow-soft: 0 1px 2px rgb(35 32 28 / 0.06), 0 6px 18px -8px rgb(35 32 28 / 0.22);
   --glass: blur(14px) saturate(1.2);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
   color: var(--ink);
   background: var(--stage);
   -webkit-font-smoothing: antialiased;
@@ -33,9 +46,13 @@ body {
   --muted: #5b6270;
   --paper: #f6f6f3;
   --line: rgb(28 32 40 / 0.14);
-  --accent: #2f5fb3;
+  --primary: var(--gold-ink);
+  --secondary: var(--blue);
+  /* What `--accent` means on these pages: the primary. The player and the cards that sit on the
+     light "table" in both themes use --blue directly, since --secondary lightens in dark mode. */
+  --accent: var(--primary);
   --sans:
-    "Schibsted Grotesk Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    'Schibsted Grotesk Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
   min-height: 100dvh;
   padding: 0 max(16px, env(safe-area-inset-right, 0px)) 32px
     max(16px, env(safe-area-inset-left, 0px));
@@ -46,12 +63,13 @@ body {
 }
 
 /* Light by default; data-theme="dark" is set before paint by the script in root.tsx. */
-:root[data-theme="dark"] .site {
+:root[data-theme='dark'] .site {
   --ink: #eceef2;
   --muted: #9ba2ae;
   --paper: #14171c;
   --line: rgb(236 238 242 / 0.14);
-  --accent: #8fb0ee;
+  --primary: var(--gold);
+  --secondary: var(--blue-light);
   color-scheme: dark;
 }
 

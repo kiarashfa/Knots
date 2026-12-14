@@ -1,8 +1,8 @@
-import { Moon, Sun } from "lucide-react";
-import styles from "./ThemeToggle.module.css";
+import { Moon, Sun } from 'lucide-react';
+import styles from './ThemeToggle.module.css';
 
 /** The page ground of each theme, which the browser bar (theme-color) and the web manifest repeat. */
-export const THEME_COLOR = { light: "#f6f6f3", dark: "#14171c" };
+export const THEME_COLOR = { light: '#f6f6f3', dark: '#14171c' };
 
 /**
  * Runs in <head> before first paint so the right theme shows without a flash: the saved choice,
@@ -12,13 +12,13 @@ export const THEME_SCRIPT = `try{var s=localStorage.getItem("theme"),d=s?s==="da
 
 function toggle() {
   const root = document.documentElement;
-  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
   root.dataset.theme = next;
   document
     .querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')
     .forEach((m) => (m.content = THEME_COLOR[next]));
   try {
-    localStorage.setItem("theme", next);
+    localStorage.setItem('theme', next);
   } catch {
     // private mode: the choice just lasts for this page
   }

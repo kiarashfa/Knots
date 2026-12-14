@@ -1,9 +1,9 @@
-import { knots } from "../../engine/knots";
-import { SITE_NAME } from "../shared/site";
-import { KnotScreen } from "../screens/KnotScreen";
-import { knotMeta } from "../shared/meta";
-import { NotFound } from "./not-found";
-import type { Route } from "./+types/knot";
+import { knots } from '../../engine/knots';
+import { SITE_NAME } from '../shared/site';
+import { KnotScreen } from '../screens/KnotScreen';
+import { knotMeta } from '../shared/meta';
+import { NotFound } from './not-found';
+import type { Route } from './+types/knot';
 
 const findKnot = (id: string | undefined) => knots.find((k) => k.id === id);
 

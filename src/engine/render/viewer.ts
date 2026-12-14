@@ -1,10 +1,10 @@
-import * as THREE from "three";
-import type { KnotSession } from "../session";
-import { createRopeMaterial } from "./ropeMaterial";
-import { RopeMesh } from "./ropeMesh";
-import { createPropMesh, createStage, type Stage } from "./stage";
+import * as THREE from 'three';
+import type { KnotSession } from '../session';
+import { createRopeMaterial } from './ropeMaterial';
+import { RopeMesh } from './ropeMesh';
+import { createPropMesh, createStage, type Stage } from './stage';
 
-export const NATURAL_ROPE = "#c39f6a";
+export const NATURAL_ROPE = '#c39f6a';
 
 /**
  * Draws a knot session on a canvas: owns the three.js stage and the render loop, ticks the
@@ -48,7 +48,7 @@ export class KnotViewer {
   }
 
   resetView() {
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.stage.resetView(performance.now(), reduce);
   }
 

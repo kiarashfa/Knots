@@ -20,7 +20,7 @@
   color: var(--ink);
 }
 
-.filters button[aria-pressed="true"] {
+.filters button[aria-pressed='true'] {
   color: var(--ink);
   border-bottom-color: var(--ink);
 }
@@ -92,7 +92,7 @@
 .badge svg {
   width: 12px;
   height: 12px;
-  color: #2f5fb3;
+  color: var(--blue);
 }
 
 .body {

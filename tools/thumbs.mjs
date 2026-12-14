@@ -1,16 +1,16 @@
 // Shoots each knot's finished state: public/thumbs/<id>.jpg, 1200×630, used as the picker card
 // and the picture shown before the 3D view draws. Needs the dev server: `pnpm dev`, then `pnpm thumbs`
-// (or `pnpm thumbs http://localhost:5177/knots`; `--knot=<id>` shoots one knot, `--headed` shows the browser). Run it again after adding a knot or changing how one ends.
-import { mkdirSync } from "node:fs";
-import { chromium } from "@playwright/test";
+// (or `pnpm thumbs http://localhost:5177/Knots`; `--knot=<id>` shoots one knot, `--headed` shows the browser). Run it again after adding a knot or changing how one ends.
+import { mkdirSync } from 'node:fs';
+import { chromium } from '@playwright/test';
 
 const args = process.argv.slice(2);
-const flag = (name) => args.find((a) => a.startsWith(`--${name}`))?.split("=")[1] ?? false;
+const flag = (name) => args.find((a) => a.startsWith(`--${name}`))?.split('=')[1] ?? false;
 // The site's address including its base path (no trailing slash).
-const base = args.find((a) => !a.startsWith("--")) ?? "http://localhost:5173/knots";
-const only = flag("knot"); // --knot=<id>: shoot just that knot
-const headed = args.includes("--headed"); // watch the browser draw
-const out = new URL("../public/thumbs/", import.meta.url);
+const base = args.find((a) => !a.startsWith('--')) ?? 'http://localhost:5173/Knots';
+const only = flag('knot'); // --knot=<id>: shoot just that knot
+const headed = args.includes('--headed'); // watch the browser draw
+const out = new URL('../public/thumbs/', import.meta.url);
 mkdirSync(out, { recursive: true });
 
 const browser = await chromium.launch({ headless: !headed });
@@ -21,13 +21,13 @@ const SMALL = { width: 400, height: 300 };
 const BIG = { width: 1200, height: 900 };
 // Knots too long for that crop: crop this many times wider and taller at fewer pixels per point,
 // so the picture is still 1200×630.
-const WIDE = { "daisy-chain": 1.6 };
+const WIDE = { 'daisy-chain': 1.6 };
 const index = await browser.newPage({ viewport: SMALL });
 await index.goto(`${base}/`);
 // The home page's knot cards link to <base>/knots/<id>/; some knots are linked more than once.
-const ids = await index.$$eval("a[href*='/knots/knots/']", (links) => [
+const ids = await index.$$eval("a[href*='/knots/']", (links) => [
   ...new Set(
-    links.map((a) => decodeURIComponent(new URL(a.href).pathname.split("/").filter(Boolean).pop())),
+    links.map((a) => decodeURIComponent(new URL(a.href).pathname.split('/').filter(Boolean).pop())),
   ),
 ]);
 
@@ -39,24 +39,24 @@ for (const id of ids.filter((id) => !only || id === only)) {
   const big = { width: BIG.width * k, height: BIG.height }; // wider, same scale: it follows the height
   const page = await browser.newPage({ viewport: SMALL, deviceScaleFactor: 2 / k });
   await page.goto(`${base}/knots/${id}/`);
-  await page.waitForSelector("[data-baked=true]", { timeout: 120_000 });
+  await page.waitForSelector('[data-baked=true]', { timeout: 120_000 });
   // Jump to the end; playback stops there, so the finished knot stays put.
-  await page.focus("input[aria-label=Timeline]");
-  await page.keyboard.press("End");
+  await page.focus('input[aria-label=Timeline]');
+  await page.keyboard.press('End');
   // The canvas sits inside the page's layout, so hide everything else and show the canvas again.
   await page.addStyleTag({
-    content: "body * { visibility: hidden !important; } canvas { visibility: visible !important; }",
+    content: 'body * { visibility: hidden !important; } canvas { visibility: visible !important; }',
   });
   await page.setViewportSize(big);
   await page.waitForTimeout(2000);
   // Centre the crop on the knot: the column and the row with the most rope in them.
-  const shot = (await page.screenshot({ timeout: 120_000 })).toString("base64");
+  const shot = (await page.screenshot({ timeout: 120_000 })).toString('base64');
   const [cx, cy, right] = await page.evaluate(
     async ([png, across]) => {
       const img = await createImageBitmap(
         await (await fetch(`data:image/png;base64,${png}`)).blob(),
       );
-      const ctx = new OffscreenCanvas(img.width, img.height).getContext("2d");
+      const ctx = new OffscreenCanvas(img.width, img.height).getContext('2d');
       ctx.drawImage(img, 0, 0);
       const { data, width, height } = ctx.getImageData(0, 0, img.width, img.height);
       const bg = [data[0], data[1], data[2]];
@@ -106,7 +106,7 @@ for (const id of ids.filter((id) => !only || id === only)) {
   const path = new URL(`${id}.jpg`, out).pathname;
   await page.screenshot({
     path,
-    type: "jpeg",
+    type: 'jpeg',
     quality: 80,
     clip: { x, y, width: W, height: H },
     timeout: 120_000,

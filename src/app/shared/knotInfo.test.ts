@@ -1,8 +1,8 @@
-import { expect, test } from "vitest";
-import { knots } from "../../engine/knots";
-import { JOBS, KNOT_INFO } from "./knotInfo";
+import { expect, test } from 'vitest';
+import { knots } from '../../engine/knots';
+import { JOBS, KNOT_INFO } from './knotInfo';
 
-test("every knot has its page copy, and related knots exist", () => {
+test('every knot has its page copy, and related knots exist', () => {
   const ids = knots.map((k) => k.id);
   expect(Object.keys(KNOT_INFO).sort()).toEqual([...ids].sort());
   const jobs = JOBS.map(([id]) => id as string);

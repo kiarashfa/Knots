@@ -7,19 +7,20 @@
   "type": "module",
   "scripts": {
     "dev": "react-router dev",
-    "build": "react-router typegen && tsc --noEmit && react-router build",
-    "preview": "node tests/e2e/standards/serve.mjs build/client /knots/ 4173",
+    "build": "react-router typegen && tsc --noEmit && react-router build && pnpm build:sitemap",
+    "preview": "node tests/e2e/standards/serve.mjs build/client /Knots/ 4173",
     "check": "pnpm typecheck && pnpm lint && pnpm format:check",
     "typecheck": "react-router typegen && tsc --noEmit",
     "lint": "oxlint",
-    "format": "oxfmt",
-    "format:check": "oxfmt --check",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "vitest run",
     "test:e2e": "playwright test --config tests/e2e/playwright.config.ts",
     "brand": "node scripts/brand/brand.ts",
     "brand:icons": "node scripts/brand/icons.mjs",
     "thumbs": "node tools/thumbs.mjs",
-    "baked": "vite tools --port 5178"
+    "baked": "vite tools --port 5178",
+    "build:sitemap": "node scripts/make-sitemap.mjs build/client"
   },
   "dependencies": {
     "@fontsource-variable/schibsted-grotesk": "^5.3.1",
@@ -42,9 +43,9 @@
     "@types/three": "^0.187.0",
     "isbot": "^5.2.2",
     "jsdom": "^31.0.0",
-    "oxfmt": "^0.77.0",
     "oxlint": "^1.92.0",
     "playwright-core": "1.65.1",
+    "prettier": "3.9.10",
     "typescript": "^7.0.2",
     "vite": "^8.3.6",
     "vitest": "^5.1.0"

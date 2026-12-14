@@ -1,26 +1,21 @@
-import { cp, readdir, rm, writeFile } from "node:fs/promises";
-import type { Config } from "@react-router/dev/config";
-import { knots } from "./src/engine/knots";
-import { BASE_PATH, absoluteUrl, knotPath } from "./src/app/shared/site";
+import { cp, readdir, rm } from 'node:fs/promises';
+import type { Config } from '@react-router/dev/config';
+import { knots } from './src/engine/knots';
+import { BASE_PATH, knotPath } from './src/app/shared/site';
 
-// Pages that are built to plain HTML. The recorder has no knot of its own and is not in the sitemap.
-const pages = ["/", ...knots.map((k) => knotPath(k.id))];
+// Pages that are built to plain HTML. The recorder has no knot of its own and is not indexed (the page says noindex).
+const pages = ['/', ...knots.map((k) => knotPath(k.id))];
 
 export default {
-  appDirectory: "src/app",
-  // Served from https://kiarashfa.github.io/knots/ (GitHub Pages project site).
+  appDirectory: 'src/app',
+  // Served from https://kiarashfa.github.io/Knots/ (GitHub Pages project site).
   basename: BASE_PATH,
   // A static site: every page is prerendered to HTML, then runs as a client-side app.
   ssr: false,
   // The 404 page is built like any other and moved to 404.html below.
-  prerender: [...pages, "/recorder/", "/404/"],
+  prerender: [...pages, '/recorder/', '/404/'],
   async buildEnd({ reactRouterConfig: { buildDirectory } }) {
-    const urls = pages.map((p) => `<url><loc>${absoluteUrl(p)}</loc></url>`);
-    await writeFile(
-      `${buildDirectory}/client/sitemap.xml`,
-      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.join("")}</urlset>\n`,
-    );
-    // React Router writes the pages under the base path (client/knots/...), next to assets and
+    // React Router writes the pages under the base path (client/Knots/...), next to assets and
     // public files at the top. Pages serves the folder it is given AT the base path, so lift the
     // pages up one level, and drop the single-page fallback (it would be the home page's place).
     const client = `${buildDirectory}/client`;
@@ -31,7 +26,7 @@ export default {
       await rm(from, { recursive: true });
     };
     await rm(`${client}/index.html`, { force: true });
-    await move(`${client}${BASE_PATH.replace(/\/$/, "")}`, pagesDir);
+    await move(`${client}${BASE_PATH.replace(/\/$/, '')}`, pagesDir);
     for (const name of await readdir(pagesDir))
       await move(`${pagesDir}/${name}`, `${client}/${name}`);
     await rm(pagesDir, { recursive: true });

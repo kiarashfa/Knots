@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://kiarashfa.github.io/knots/sitemap.xml

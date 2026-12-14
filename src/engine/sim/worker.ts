@@ -1,6 +1,6 @@
-import type { KnotDef } from "../knots/types";
-import { bake } from "./bake";
-import type { RopePhysics } from "./rope";
+import type { KnotDef } from '../knots/types';
+import { bake } from './bake';
+import type { RopePhysics } from './rope';
 
 self.onmessage = (e: MessageEvent<{ knot: KnotDef; physics: RopePhysics }>) => {
   bake(

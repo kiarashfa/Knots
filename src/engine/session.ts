@@ -1,7 +1,7 @@
-import type { KnotDef } from "./knots/types";
-import type { Player } from "./playback/player";
-import { Timeline } from "./playback/timeline";
-import { knotPhysics, type RopePhysics } from "./sim/rope";
+import type { KnotDef } from './knots/types';
+import type { Player } from './playback/player';
+import { Timeline } from './playback/timeline';
+import { knotPhysics, type RopePhysics } from './sim/rope';
 
 /** One knot being watched: its frames baking in a worker and the playback over them. */
 export interface KnotSession {

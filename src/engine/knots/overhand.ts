@@ -1,14 +1,14 @@
-import type { KnotDef } from "./types";
+import type { KnotDef } from './types';
 
 // The rope lies along x from -0.6 (standing end) to 0.6 (working end); the camera looks from +z.
 // `at` is the fraction along the rope, so a point starts at x = at * 1.2 - 0.6.
 const R = 0.012;
 
 export const overhand: KnotDef = {
-  id: "overhand",
-  name: "Overhand knot",
+  id: 'overhand',
+  name: 'Overhand knot',
   summary:
-    "The simplest knot and the base of many others. Use it as a stopper at the end of a rope.",
+    'The simplest knot and the base of many others. Use it as a stopper at the end of a rope.',
   ropes: [
     {
       length: 1.2,
@@ -21,11 +21,11 @@ export const overhand: KnotDef = {
   ],
   duration: 7.6,
   steps: [
-    { t: 0, title: "Lay the rope out straight" },
-    { t: 0.4, title: "Make a loop: bring the working end over the standing part" },
-    { t: 3, title: "Tuck the end under and up through the loop" },
-    { t: 4.6, title: "Pull both ends to tighten" },
-    { t: 6.6, title: "Done: an overhand knot" },
+    { t: 0, title: 'Lay the rope out straight' },
+    { t: 0.4, title: 'Make a loop: bring the working end over the standing part' },
+    { t: 3, title: 'Tuck the end under and up through the loop' },
+    { t: 4.6, title: 'Pull both ends to tighten' },
+    { t: 6.6, title: 'Done: an overhand knot' },
   ],
   guides: [
     // Phase 1: one hand carries the end round and over the rope; the rope behind it falls into a

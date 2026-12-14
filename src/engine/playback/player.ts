@@ -1,6 +1,6 @@
-import type { KnotDef } from "../knots/types";
-import { frameCount } from "../sim/bake";
-import { FPS } from "../sim/rope";
+import type { KnotDef } from '../knots/types';
+import { frameCount } from '../sim/bake';
+import { FPS } from '../sim/rope';
 
 const LOOP_REST = 1.2; // seconds to show the finished knot before looping
 
@@ -27,7 +27,7 @@ export class Player {
 
   /** Starts paused at the first step with nothing baked, the same on the server and in the browser. */
   constructor(
-    private readonly steps: KnotDef["steps"],
+    private readonly steps: KnotDef['steps'],
     duration: number,
   ) {
     this.snapshot = { time: 0, ready: 0, duration, playing: false, loop: false, speed: 1, step: 0 };

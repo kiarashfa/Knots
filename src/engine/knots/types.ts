@@ -1,4 +1,4 @@
-import type { RopePhysics } from "../sim/rope";
+import type { RopePhysics } from '../sim/rope';
 
 export type Vec3 = [number, number, number];
 
@@ -42,7 +42,7 @@ export interface RopeDef {
 /** A fixed object for rope to tie around: a pole, ring segment or rail. Never moves. */
 export interface Prop {
   /** A capsule is the axis `a`→`b` swept by `radius` with round ends; a cylinder has flat ends. */
-  kind: "capsule" | "cylinder";
+  kind: 'capsule' | 'cylinder';
   a: Vec3;
   b: Vec3;
   radius: number;

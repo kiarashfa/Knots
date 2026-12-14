@@ -1,6 +1,6 @@
-import type { KnotDef } from "../knots/types";
-import { MaterialFrames } from "./frames";
-import { FPS, RopeSim, knotPhysics, type RopePhysics } from "./rope";
+import type { KnotDef } from '../knots/types';
+import { MaterialFrames } from './frames';
+import { FPS, RopeSim, knotPhysics, type RopePhysics } from './rope';
 
 export interface BakeChunk {
   start: number;

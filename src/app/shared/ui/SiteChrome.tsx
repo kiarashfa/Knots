@@ -1,7 +1,7 @@
-import { Link } from "react-router";
-import { REPO_URL, SITE_NAME } from "../site";
-import { ThemeToggle } from "./ThemeToggle";
-import styles from "./SiteChrome.module.css";
+import { Link } from 'react-router';
+import { REPO_URL, SITE_NAME, assetPath } from '../site';
+import { ThemeToggle } from './ThemeToggle';
+import styles from './SiteChrome.module.css';
 
 /** Class for an inline text link: underlined in a faint line that picks up the accent on hover. */
 export const linkClass = styles.u;
@@ -13,7 +13,11 @@ export function SiteHeader() {
   return (
     <header className={styles.header}>
       <Link className={styles.mark} to="/">
-        {SITE_NAME}
+        <img className={styles.logo} src={assetPath('favicon.svg')} alt="" width={24} height={24} />
+        <span>
+          <span className={styles.initial}>{SITE_NAME.charAt(0)}</span>
+          {SITE_NAME.slice(1)}
+        </span>
       </Link>
       <nav className={styles.nav} aria-label="Main">
         <a href={REPO_URL} target="_blank" rel="noopener">
@@ -29,11 +33,11 @@ export function SiteFooter() {
   return (
     <footer className={styles.footer}>
       <p className={styles.maker}>
-        Built by{" "}
+        Built by{' '}
         <a className={styles.u} href="https://github.com/kiarashfa" target="_blank" rel="noopener">
           Kiarash Farajzadehahary
         </a>
-        . Want a knot added?{" "}
+        . Want a knot added?{' '}
         <a className={styles.u} href={`${REPO_URL}/issues`} target="_blank" rel="noopener">
           Open an issue
         </a>

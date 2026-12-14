@@ -1,13 +1,14 @@
-import { useState } from "react";
-import { Link } from "react-router";
-import { knots } from "../../engine/knots";
-import { Player } from "../../engine/playback/player";
-import { KnotGrid } from "../features/picker";
-import { knotPhysics } from "../../engine/sim/rope";
-import { knotPath } from "../shared/site";
-import { SiteFooter, SiteHeader } from "../shared/ui/SiteChrome";
-import { KnotStage } from "./KnotStage";
-import styles from "./HomeScreen.module.css";
+import { useState } from 'react';
+import { Link } from 'react-router';
+import { knots } from '../../engine/knots';
+import { Player } from '../../engine/playback/player';
+import { KnotGrid } from '../features/picker';
+import { knotPhysics } from '../../engine/sim/rope';
+import { knotPath } from '../shared/site';
+import { PrivacyNote } from '../shared/ui/PrivacyNote';
+import { SiteFooter, SiteHeader } from '../shared/ui/SiteChrome';
+import { KnotStage } from './KnotStage';
+import styles from './HomeScreen.module.css';
 
 const first = knots[0];
 
@@ -43,6 +44,7 @@ export function HomeScreen() {
           />
         </section>
         <KnotGrid knots={knots} />
+        <PrivacyNote />
       </main>
       <SiteFooter />
     </div>

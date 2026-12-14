@@ -1,9 +1,9 @@
-import * as THREE from "three";
-import { LineMaterial } from "three/addons/lines/LineMaterial.js";
-import { LineSegments2 } from "three/addons/lines/LineSegments2.js";
-import { LineSegmentsGeometry } from "three/addons/lines/LineSegmentsGeometry.js";
-import { createCutFaceTexture } from "./ropeMaterial";
-import { KEY_LIGHT } from "./stage";
+import * as THREE from 'three';
+import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
+import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
+import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
+import { createCutFaceTexture } from './ropeMaterial';
+import { KEY_LIGHT } from './stage';
 
 const STRANDS = 3;
 const RADIAL = 20; // vertices around each strand
@@ -78,10 +78,10 @@ export class RopeMesh extends THREE.Mesh<THREE.BufferGeometry, THREE.Material> {
     const rings = m + 2 * CAP;
     const verts = STRANDS * rings * (RADIAL + 1);
     const geometry = new THREE.BufferGeometry();
-    geometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(verts * 3), 3));
-    geometry.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(verts * 3), 3));
-    geometry.setAttribute("color", new THREE.BufferAttribute(new Float32Array(verts * 3), 3));
-    geometry.setAttribute("uv", new THREE.BufferAttribute(new Float32Array(verts * 2), 2));
+    geometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(verts * 3), 3));
+    geometry.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(verts * 3), 3));
+    geometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(verts * 3), 3));
+    geometry.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(verts * 2), 2));
     const index: number[] = [];
     for (let s = 0; s < STRANDS; s++)
       for (let r = 0; r < rings - 1; r++)
@@ -161,7 +161,7 @@ export class RopeMesh extends THREE.Mesh<THREE.BufferGeometry, THREE.Material> {
     // Wide lines: plain WebGL lines are always 1 px, too fine to read as fibre.
     const hairGeometry = new LineSegmentsGeometry();
     hairGeometry.setPositions(new Float32Array(count * 2 * 6)); // two segments per fibre
-    const base: THREE.Color = material.userData.fibreColor ?? new THREE.Color("#c39f6a");
+    const base: THREE.Color = material.userData.fibreColor ?? new THREE.Color('#c39f6a');
     // Each fibre comes out of the strand's shade: dark at the root, lighter toward the tip.
     const root = base.clone().multiplyScalar(0.45);
     const mid = base.clone().multiplyScalar(0.8);
@@ -198,8 +198,8 @@ export class RopeMesh extends THREE.Mesh<THREE.BufferGeometry, THREE.Material> {
 
     // Ground strip: edge, middle, edge per sample; colour alpha fades across and with height.
     const groundGeometry = new THREE.BufferGeometry();
-    groundGeometry.setAttribute("position", new THREE.BufferAttribute(new Float32Array(m * 9), 3));
-    groundGeometry.setAttribute("color", new THREE.BufferAttribute(new Float32Array(m * 12), 4));
+    groundGeometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(m * 9), 3));
+    groundGeometry.setAttribute('color', new THREE.BufferAttribute(new Float32Array(m * 12), 4));
     const strip: number[] = [];
     for (let k = 0; k < m - 1; k++)
       for (let c = 0; c < 2; c++) {
@@ -265,11 +265,11 @@ export class RopeMesh extends THREE.Mesh<THREE.BufferGeometry, THREE.Material> {
     const perDisc = RADIAL + 2;
     const faceGeometry = new THREE.BufferGeometry();
     faceGeometry.setAttribute(
-      "position",
+      'position',
       new THREE.BufferAttribute(new Float32Array(discs * perDisc * 3), 3),
     );
     faceGeometry.setAttribute(
-      "normal",
+      'normal',
       new THREE.BufferAttribute(new Float32Array(discs * perDisc * 3), 3),
     );
     const faceUv = new Float32Array(discs * perDisc * 2);
@@ -284,7 +284,7 @@ export class RopeMesh extends THREE.Mesh<THREE.BufferGeometry, THREE.Material> {
         if (j < RADIAL) fan.push(o, o + 1 + j, o + 2 + j);
       }
     }
-    faceGeometry.setAttribute("uv", new THREE.BufferAttribute(faceUv, 2));
+    faceGeometry.setAttribute('uv', new THREE.BufferAttribute(faceUv, 2));
     faceGeometry.setIndex(fan);
     this.cutFaces = new THREE.Mesh(
       faceGeometry,

@@ -1,10 +1,10 @@
-import { describe, expect, test } from "vitest";
-import { Player } from "./player";
+import { describe, expect, test } from 'vitest';
+import { Player } from './player';
 
 const steps = [
-  { t: 0, title: "a" },
-  { t: 1, title: "b" },
-  { t: 2, title: "c" },
+  { t: 0, title: 'a' },
+  { t: 1, title: 'b' },
+  { t: 2, title: 'c' },
 ];
 const make = (autoplay = true) => {
   const p = new Player(steps, 3);
@@ -13,28 +13,28 @@ const make = (autoplay = true) => {
   return p;
 };
 
-describe("Player", () => {
-  test("plays at its speed and tracks the step", () => {
+describe('Player', () => {
+  test('plays at its speed and tracks the step', () => {
     const p = make();
     p.setSpeed(2);
     p.tick(0.6);
     expect(p.getSnapshot()).toMatchObject({ time: 1.2, step: 1 });
   });
 
-  test("ignores a negative time step", () => {
+  test('ignores a negative time step', () => {
     const p = make();
     p.tick(-0.9);
     expect(p.getSnapshot().time).toBe(0);
   });
 
-  test("waits at the edge of what is baked", () => {
+  test('waits at the edge of what is baked', () => {
     const p = make();
     p.setReady(0.5);
     p.tick(2);
     expect(p.getSnapshot()).toMatchObject({ time: 0.5, playing: true });
   });
 
-  test("stops at the end, and play starts over", () => {
+  test('stops at the end, and play starts over', () => {
     const p = make();
     p.tick(5);
     expect(p.getSnapshot()).toMatchObject({ time: 3, playing: false });
@@ -42,7 +42,7 @@ describe("Player", () => {
     expect(p.getSnapshot()).toMatchObject({ time: 0, playing: true });
   });
 
-  test("loops after resting on the finished knot", () => {
+  test('loops after resting on the finished knot', () => {
     const p = make();
     p.toggleLoop();
     p.tick(3.5);
@@ -51,7 +51,7 @@ describe("Player", () => {
     expect(p.getSnapshot()).toMatchObject({ time: 0, playing: true });
   });
 
-  test("steps back and forth and clamps at the ends", () => {
+  test('steps back and forth and clamps at the ends', () => {
     const p = make(false);
     p.stepBy(1);
     p.stepBy(1);
@@ -61,7 +61,7 @@ describe("Player", () => {
     expect(p.getSnapshot()).toMatchObject({ time: 0, step: 0 });
   });
 
-  test("notifies only on change, with a new snapshot", () => {
+  test('notifies only on change, with a new snapshot', () => {
     const p = make(false);
     let calls = 0;
     p.subscribe(() => calls++);

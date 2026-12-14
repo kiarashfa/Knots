@@ -34,28 +34,28 @@
     <div id="bar"><input id="s" type="range" min="0" step="1" /><span id="t"></span></div>
     <script type="module">
       // Top view of tools/out/bake.json (from knot-dump.test.ts), strands drawn in height order. Run `pnpm baked` and open http://localhost:5178/baked.html; ?zoom for the middle of the table, ?box=x0,x1,z0,z1 for any area.
-      const data = await (await fetch("out/bake.json?" + Date.now())).json();
+      const data = await (await fetch('out/bake.json?' + Date.now())).json();
       const { n, radius: R, frames, steps } = data;
       const counts = data.counts ?? [n]; // ropes back to back
       const ropeOf = counts.flatMap((c, k) => Array(c).fill(k));
       const q = new URLSearchParams(location.search);
       // ?box=x0,x1,z0,z1 picks the area shown.
-      const [X0, X1, Z0, Z1] = q.has("box")
-        ? q.get("box").split(",").map(Number)
-        : q.has("zoom")
+      const [X0, X1, Z0, Z1] = q.has('box')
+        ? q.get('box').split(',').map(Number)
+        : q.has('zoom')
           ? [-0.25, 0.25, -0.18, 0.25]
           : [-0.9, 1.25, -0.3, 0.35];
       const W = 760,
         SC = W / (X1 - X0),
         H = (Z1 - Z0) * SC;
-      const c = document.getElementById("c"),
-        ctx = c.getContext("2d"),
+      const c = document.getElementById('c'),
+        ctx = c.getContext('2d'),
         dpr = devicePixelRatio;
       c.width = W * dpr;
       c.height = H * dpr;
-      c.style.width = W + "px";
+      c.style.width = W + 'px';
       ctx.scale(dpr, dpr);
-      const s = document.getElementById("s");
+      const s = document.getElementById('s');
       s.max = frames.length - 1;
       window.show = (t) => {
         s.value = Math.round(t * 10);
@@ -65,9 +65,9 @@
         const f = frames[+s.value],
           t = +s.value / 10;
         ctx.clearRect(0, 0, W, H);
-        ctx.strokeStyle = "rgba(80,60,30,0.15)";
-        ctx.fillStyle = "rgba(80,60,30,0.6)";
-        ctx.font = "10px ui-monospace";
+        ctx.strokeStyle = 'rgba(80,60,30,0.15)';
+        ctx.fillStyle = 'rgba(80,60,30,0.6)';
+        ctx.font = '10px ui-monospace';
         for (let x = Math.ceil(X0 * 10) / 10; x < X1; x += 0.1) {
           const X = (x - X0) * SC;
           ctx.beginPath();
@@ -96,8 +96,8 @@
         }
         runs.sort((a, b) => a.q - b.q);
         const w = 2 * R * SC;
-        ctx.lineJoin = "round";
-        ctx.lineCap = "butt";
+        ctx.lineJoin = 'round';
+        ctx.lineCap = 'butt';
         for (const r of runs) {
           ctx.beginPath();
           for (let i = r.start; i <= r.end; i++) {
@@ -105,7 +105,7 @@
               Y = (f[i * 3 + 2] - Z0) * SC;
             i === r.start ? ctx.moveTo(X, Y) : ctx.lineTo(X, Y);
           }
-          ctx.strokeStyle = "#4a3520";
+          ctx.strokeStyle = '#4a3520';
           ctx.lineWidth = w + 3;
           ctx.stroke();
           const k = Math.min(1, r.q / 4);
@@ -114,7 +114,7 @@
           ctx.lineWidth = w;
           ctx.stroke();
         }
-        ctx.fillStyle = "#222";
+        ctx.fillStyle = '#222';
         for (let k = 0, e = -1; k < counts.length; k++) {
           e += counts[k]; // each rope's working end
           ctx.beginPath();
@@ -122,8 +122,8 @@
           ctx.fill();
         }
         const step = [...steps].reverse().find((st) => st.t <= t + 1e-6);
-        document.getElementById("title").textContent = step.title;
-        document.getElementById("t").textContent = t.toFixed(1) + " s";
+        document.getElementById('title').textContent = step.title;
+        document.getElementById('t').textContent = t.toFixed(1) + ' s';
       }
       s.oninput = draw;
       draw();

@@ -1,7 +1,7 @@
-import { useState } from "react";
-import { SITE_NAME, absoluteUrl } from "../../shared/site";
-import { CheckIcon, ShareIcon } from "../../shared/ui/icons";
-import styles from "./player.module.css";
+import { useState } from 'react';
+import { SITE_NAME, absoluteUrl } from '../../shared/site';
+import { CheckIcon, ShareIcon } from '../../shared/ui/icons';
+import styles from './player.module.css';
 
 /** Shares a link to this knot's page: the system share sheet on touch devices, a copied link elsewhere. */
 export function ShareButton({ name, path }: { name: string; path: string }) {
@@ -10,7 +10,7 @@ export function ShareButton({ name, path }: { name: string; path: string }) {
   async function share() {
     const url = absoluteUrl(path);
     try {
-      if (navigator.share && matchMedia("(pointer: coarse)").matches) {
+      if (navigator.share && matchMedia('(pointer: coarse)').matches) {
         await navigator.share({
           title: `${name} · ${SITE_NAME}`,
           text: `${name}, step by step`,

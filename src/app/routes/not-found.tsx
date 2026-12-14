@@ -1,14 +1,14 @@
-import { Link } from "react-router";
-import { knots } from "../../engine/knots";
-import { SITE_NAME, knotPath } from "../shared/site";
-import { SiteFooter, SiteHeader } from "../shared/ui/SiteChrome";
-import { UndoneKnot } from "../shared/ui/UndoneKnot";
-import styles from "./not-found.module.css";
+import { Link } from 'react-router';
+import { knots } from '../../engine/knots';
+import { SITE_NAME, knotPath } from '../shared/site';
+import { SiteFooter, SiteHeader } from '../shared/ui/SiteChrome';
+import { UndoneKnot } from '../shared/ui/UndoneKnot';
+import styles from './not-found.module.css';
 
 export const meta = () => [
   { title: `Not found · ${SITE_NAME}` },
-  { name: "description", content: "There is no page at this address." },
-  { name: "robots", content: "noindex" },
+  { name: 'description', content: 'There is no page at this address.' },
+  { name: 'robots', content: 'noindex' },
 ];
 
 /** The 404 page: built to 404.html (see react-router.config.ts) and shown for knots that do not exist. */
@@ -22,7 +22,7 @@ export function NotFound() {
           <p className={styles.code}>404</p>
           <h1>This knot came undone.</h1>
           <p className={styles.lead}>
-            There is no page at this address. Pick a knot to watch it tie itself, or start with the{" "}
+            There is no page at this address. Pick a knot to watch it tie itself, or start with the{' '}
             <Link to={knotPath(first.id)}>{first.name.toLowerCase()}</Link>.
           </p>
           <nav aria-label="Ways out">

@@ -1,15 +1,15 @@
-import { type ReactNode, useSyncExternalStore } from "react";
-import type { KnotDef } from "../../../engine/knots/types";
-import type { Player } from "../../../engine/playback/player";
-import { useMountEffect } from "../../shared/hooks";
-import { LoopIcon, PauseIcon, PlayIcon } from "../../shared/ui/icons";
-import styles from "./player.module.css";
+import { type ReactNode, useSyncExternalStore } from 'react';
+import type { KnotDef } from '../../../engine/knots/types';
+import type { Player } from '../../../engine/playback/player';
+import { useMountEffect } from '../../shared/hooks';
+import { LoopIcon, PauseIcon, PlayIcon } from '../../shared/ui/icons';
+import styles from './player.module.css';
 
 const SPEEDS = [
-  { value: 0.25, label: "¼×" },
-  { value: 0.5, label: "½×" },
-  { value: 1, label: "1×" },
-  { value: 2, label: "2×" },
+  { value: 0.25, label: '¼×' },
+  { value: 0.5, label: '½×' },
+  { value: 1, label: '1×' },
+  { value: 2, label: '2×' },
 ];
 
 /**
@@ -22,7 +22,7 @@ export function PlayerBar({
   extra,
 }: {
   player: Player;
-  steps: KnotDef["steps"];
+  steps: KnotDef['steps'];
   extra?: ReactNode;
 }) {
   const s = useSyncExternalStore(player.subscribe, player.getSnapshot, player.getSnapshot);
@@ -49,7 +49,7 @@ export function PlayerBar({
         <button
           type="button"
           className={styles.play}
-          aria-label={s.playing ? "Pause" : "Play"}
+          aria-label={s.playing ? 'Pause' : 'Play'}
           aria-pressed={s.playing}
           onClick={player.togglePlay}
         >
@@ -68,7 +68,7 @@ export function PlayerBar({
                   style={{ left: hitLeft[i] }}
                   aria-label={`Step ${i + 1}: ${step.title}`}
                   title={step.title}
-                  aria-current={i === s.step ? "step" : undefined}
+                  aria-current={i === s.step ? 'step' : undefined}
                   onClick={() => player.seek(step.t)}
                 />
                 <span className={styles.dot} style={{ left: percent(step.t) }} aria-hidden="true" />
@@ -121,15 +121,15 @@ export function PlayerBar({
 function useKeyboardShortcuts(player: Player) {
   useMountEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (document.querySelector("dialog[open]")) return;
+      if (document.querySelector('dialog[open]')) return;
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLButtonElement) return;
-      if (e.key === " ") {
+      if (e.key === ' ') {
         e.preventDefault();
         player.togglePlay();
-      } else if (e.key === "ArrowRight") player.stepBy(1);
-      else if (e.key === "ArrowLeft") player.stepBy(-1);
+      } else if (e.key === 'ArrowRight') player.stepBy(1);
+      else if (e.key === 'ArrowLeft') player.stepBy(-1);
     };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
   });
 }

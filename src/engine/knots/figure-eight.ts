@@ -1,4 +1,4 @@
-import type { KnotDef } from "./types";
+import type { KnotDef } from './types';
 
 // The rope lies along x from -0.9 (standing end) to 1.1 (working end); the camera looks from +z.
 // On screen, +z is the near side (bottom of the reference photos) and -z is the far side (top).
@@ -12,10 +12,10 @@ const LENGTH = 2;
 const tip = (m: number) => 1 - m / LENGTH;
 
 export const figureEight: KnotDef = {
-  id: "figure-eight",
-  name: "Figure-eight knot",
+  id: 'figure-eight',
+  name: 'Figure-eight knot',
   summary:
-    "A bulkier stopper than the overhand, and easier to untie. The extra turn is what makes the figure eight.",
+    'A bulkier stopper than the overhand, and easier to untie. The extra turn is what makes the figure eight.',
   ropes: [
     {
       length: LENGTH,
@@ -28,13 +28,13 @@ export const figureEight: KnotDef = {
   ],
   duration: 17.2,
   steps: [
-    { t: 0, title: "Lay the rope out straight" },
-    { t: 0.4, title: "Fold the working end back into an S" },
-    { t: 3.9, title: "Bring the tip over the rope to make a small loop at the right" },
-    { t: 7, title: "Pass the tip under the rope, up to the top beside the loop" },
-    { t: 9.8, title: "Tuck the tip down through the loop" },
-    { t: 13.2, title: "Pull both ends to tighten" },
-    { t: 16.6, title: "Done: a figure-eight knot" },
+    { t: 0, title: 'Lay the rope out straight' },
+    { t: 0.4, title: 'Fold the working end back into an S' },
+    { t: 3.9, title: 'Bring the tip over the rope to make a small loop at the right' },
+    { t: 7, title: 'Pass the tip under the rope, up to the top beside the loop' },
+    { t: 9.8, title: 'Tuck the tip down through the loop' },
+    { t: 13.2, title: 'Pull both ends to tighten' },
+    { t: 16.6, title: 'Done: a figure-eight knot' },
   ],
   guides: [
     // Anchor and eye pins hold until the pull has taken over, or the standing part gets dragged.

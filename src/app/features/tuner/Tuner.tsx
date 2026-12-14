@@ -1,9 +1,9 @@
-import { useState } from "react";
-import { useSearchParams } from "react-router";
-import type { RopePhysics } from "../../../engine/sim/rope";
-import { useIsClient } from "../../shared/hooks";
-import { SLIDERS, physicsFromParams, writePhysics } from "./physicsParams";
-import styles from "./tuner.module.css";
+import { useState } from 'react';
+import { useSearchParams } from 'react-router';
+import type { RopePhysics } from '../../../engine/sim/rope';
+import { useIsClient } from '../../shared/hooks';
+import { SLIDERS, physicsFromParams, writePhysics } from './physicsParams';
+import styles from './tuner.module.css';
 
 /**
  * The material playground, shown with `?tune` in the URL: a slider per rope constant. Letting go
@@ -12,7 +12,7 @@ import styles from "./tuner.module.css";
 export function Tuner({ base }: { base: RopePhysics }) {
   const [params, setParams] = useSearchParams();
   // Prerendered pages have no query string, so the panel only exists in the browser.
-  if (!useIsClient() || !params.has("tune")) return null;
+  if (!useIsClient() || !params.has('tune')) return null;
   return <TunerPanel initial={physicsFromParams(params, base)} base={base} onApply={apply} />;
 
   function apply(physics: RopePhysics) {

@@ -83,7 +83,7 @@
   cursor: default;
 }
 
-.panel button[aria-pressed="true"] {
+.panel button[aria-pressed='true'] {
   background: var(--accent-soft);
   border-color: var(--accent);
 }
@@ -159,7 +159,7 @@
   text-align: left;
 }
 
-.hands li[aria-current="true"] > button:first-child {
+.hands li[aria-current='true'] > button:first-child {
   border-color: var(--accent);
   background: var(--accent-soft);
 }

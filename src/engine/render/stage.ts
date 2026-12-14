@@ -1,9 +1,9 @@
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import type { KnotDef, Prop } from "../knots/types";
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import type { KnotDef, Prop } from '../knots/types';
 
-const BACKGROUND = "#ece7de";
+const BACKGROUND = '#ece7de';
 const RESET_TIME = 400; // ms for the camera to ease back to the default view
 /** Where the key light sits; the rope shades its contact darkening by it too. */
 export const KEY_LIGHT = new THREE.Vector3(-0.6, 1.6, 0.9);
@@ -13,10 +13,10 @@ export function createPropMesh({ kind, a, b, radius }: Prop): THREE.Mesh {
   const axis = new THREE.Vector3(...b).sub(new THREE.Vector3(...a));
   const length = axis.length();
   const mesh = new THREE.Mesh(
-    kind === "capsule"
+    kind === 'capsule'
       ? new THREE.CapsuleGeometry(radius, length, 8, 24)
       : new THREE.CylinderGeometry(radius, radius, length, 32),
-    new THREE.MeshStandardMaterial({ color: "#8a7458", roughness: 0.7 }),
+    new THREE.MeshStandardMaterial({ color: '#8a7458', roughness: 0.7 }),
   );
   mesh.position.set(...a).addScaledVector(axis, 0.5);
   mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), axis.normalize());
@@ -47,7 +47,7 @@ export function createStage(canvas: HTMLCanvasElement) {
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.9;
 
-  const key = new THREE.DirectionalLight("#fff4e8", 2.6);
+  const key = new THREE.DirectionalLight('#fff4e8', 2.6);
   key.position.copy(KEY_LIGHT);
   key.castShadow = true;
   key.shadow.mapSize.set(2048, 2048);
@@ -65,11 +65,11 @@ export function createStage(canvas: HTMLCanvasElement) {
   });
   scene.add(key);
   // Weak warm fill from below and around, so shadows read soft brown, never black or grey.
-  scene.add(new THREE.HemisphereLight("#fff4e6", "#a8875c", 0.35));
+  scene.add(new THREE.HemisphereLight('#fff4e6', '#a8875c', 0.35));
 
   const table = new THREE.Mesh(
     new THREE.PlaneGeometry(12, 12),
-    new THREE.MeshStandardMaterial({ color: "#e4ddd1", roughness: 0.95 }),
+    new THREE.MeshStandardMaterial({ color: '#e4ddd1', roughness: 0.95 }),
   );
   table.rotation.x = -Math.PI / 2;
   table.receiveShadow = true;
@@ -88,11 +88,11 @@ export function createStage(canvas: HTMLCanvasElement) {
 
   const viewListeners = new Set<() => void>();
   const notifyView = () => viewListeners.forEach((l) => l());
-  controls.addEventListener("change", notifyView);
+  controls.addEventListener('change', notifyView);
   // The pointer handlers move the camera through update() themselves, so the loop's own
   // update() can return false after a drag step; the change event catches those.
   let viewMoved = false;
-  controls.addEventListener("change", () => (viewMoved = true));
+  controls.addEventListener('change', () => (viewMoved = true));
   const isDefaultView = () =>
     camera.position.distanceTo(controls.position0) < 1e-3 &&
     controls.target.distanceTo(controls.target0) < 1e-3;
@@ -129,7 +129,7 @@ export function createStage(canvas: HTMLCanvasElement) {
   resize();
   // A restored context starts blank; a paused knot would otherwise stay that way.
   const restored = () => (resized = true);
-  canvas.addEventListener("webglcontextrestored", restored);
+  canvas.addEventListener('webglcontextrestored', restored);
 
   return {
     renderer,
@@ -149,7 +149,7 @@ export function createStage(canvas: HTMLCanvasElement) {
       return true;
     },
     /** Makes `view` the default view (leave it out for the usual one) and jumps there. */
-    setDefaultView(view?: KnotDef["camera"]) {
+    setDefaultView(view?: KnotDef['camera']) {
       controls.position0.set(...(view?.position ?? DEFAULT_VIEW.position.toArray()));
       controls.target0.set(...(view?.target ?? DEFAULT_VIEW.target.toArray()));
       controls.reset();
@@ -174,7 +174,7 @@ export function createStage(canvas: HTMLCanvasElement) {
     },
     dispose() {
       observer.disconnect();
-      canvas.removeEventListener("webglcontextrestored", restored);
+      canvas.removeEventListener('webglcontextrestored', restored);
       controls.dispose();
       table.geometry.dispose();
       table.material.dispose();

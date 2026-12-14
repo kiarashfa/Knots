@@ -1,4 +1,4 @@
-import type { KnotDef } from "./types";
+import type { KnotDef } from './types';
 
 // A rail runs along x at z = 0, high above the table on two posts, so the rope hangs from it. The
 // rope crosses the rail in the y-z plane, so the loop it makes faces x; the camera looks straight
@@ -17,10 +17,10 @@ const TOP = RAIL_Y + F; // the rope crosses the top of the rail at this height
 const HAND = 0.8741; // the hand holds the end 25 cm from its tip; the rest is kept for the last hitch
 
 export const tautLineHitch: KnotDef = {
-  id: "taut-line-hitch",
-  name: "Taut-line hitch",
+  id: 'taut-line-hitch',
+  name: 'Taut-line hitch',
   summary:
-    "An adjustable loop that grips its own standing part. Slide it to tighten a tent guy line or a clothesline.",
+    'An adjustable loop that grips its own standing part. Slide it to tighten a tent guy line or a clothesline.',
   ropes: [
     {
       length: 1.979,
@@ -35,22 +35,22 @@ export const tautLineHitch: KnotDef = {
     },
   ],
   props: [
-    { kind: "cylinder", a: [-SPAN - 0.03, RAIL_Y, 0], b: [SPAN + 0.03, RAIL_Y, 0], radius: RAIL },
-    { kind: "cylinder", a: [-SPAN, 0, 0], b: [-SPAN, RAIL_Y, 0], radius: RAIL },
-    { kind: "cylinder", a: [SPAN, 0, 0], b: [SPAN, RAIL_Y, 0], radius: RAIL },
+    { kind: 'cylinder', a: [-SPAN - 0.03, RAIL_Y, 0], b: [SPAN + 0.03, RAIL_Y, 0], radius: RAIL },
+    { kind: 'cylinder', a: [-SPAN, 0, 0], b: [-SPAN, RAIL_Y, 0], radius: RAIL },
+    { kind: 'cylinder', a: [SPAN, 0, 0], b: [SPAN, RAIL_Y, 0], radius: RAIL },
   ],
   camera: { position: [0, 0.5, 1.73], target: [0, 0.3, 0] },
   // Softer twist and less friction than the shared rope, picked by eye in the ?tune playground.
   physics: { twist: 0.005, friction: 0.3 },
   duration: 18.6,
   steps: [
-    { t: 0, title: "Drop the end over the rail" },
-    { t: 2.2, title: "Wrap the standing part, through the loop" },
-    { t: 6.0, title: "Slide the turn up" },
-    { t: 7.6, title: "Wrap again, above the first" },
-    { t: 12.7, title: "Below, wrap once and tuck under itself" },
-    { t: 16.0, title: "Pull both sides tight" },
-    { t: 17.4, title: "Done: a taut-line hitch" },
+    { t: 0, title: 'Drop the end over the rail' },
+    { t: 2.2, title: 'Wrap the standing part, through the loop' },
+    { t: 6.0, title: 'Slide the turn up' },
+    { t: 7.6, title: 'Wrap again, above the first' },
+    { t: 12.7, title: 'Below, wrap once and tuck under itself' },
+    { t: 16.0, title: 'Pull both sides tight' },
+    { t: 17.4, title: 'Done: a taut-line hitch' },
   ],
   guides: [
     // The load holds the standing part's end until everything lets go together.

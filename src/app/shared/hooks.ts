@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from 'react';
 
 /**
  * Runs `effect` once after mount, with its cleanup on unmount. The one sanctioned effect: for

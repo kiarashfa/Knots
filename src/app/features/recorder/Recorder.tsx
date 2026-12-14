@@ -1,13 +1,13 @@
-import { useRef, useState, useSyncExternalStore } from "react";
+import { useRef, useState, useSyncExternalStore } from 'react';
 import {
   DURATIONS,
   GRIPS,
   KnotRecorder,
   type Grip,
   type RecorderSnapshot,
-} from "../../../engine/render/recorder";
-import { PRESETS } from "../../../engine/record/recording";
-import { useMountEffect } from "../../shared/hooks";
+} from '../../../engine/render/recorder';
+import { PRESETS } from '../../../engine/record/recording';
+import { useMountEffect } from '../../shared/hooks';
 import {
   CloseIcon,
   CopyIcon,
@@ -19,8 +19,8 @@ import {
   ReplayIcon,
   UndoIcon,
   WaitIcon,
-} from "../../shared/ui/icons";
-import styles from "./recorder.module.css";
+} from '../../shared/ui/icons';
+import styles from './recorder.module.css';
 
 const SPEEDS = [1, 0.5, 0.25];
 const noRecorder = () => () => {};
@@ -51,12 +51,12 @@ export function Recorder() {
   );
 }
 
-const PANEL_KEY = "knot-recorder-panel";
+const PANEL_KEY = 'knot-recorder-panel';
 
 /** Where the panel was dragged to, kept across reloads; null for its corner. */
 function loadPlace(): { x: number; y: number } | null {
   try {
-    return JSON.parse(localStorage.getItem(PANEL_KEY) ?? "null");
+    return JSON.parse(localStorage.getItem(PANEL_KEY) ?? 'null');
   } catch {
     return null;
   }
@@ -69,7 +69,7 @@ function Panel({ recorder, state }: { recorder: KnotRecorder; state: RecorderSna
   const grab = useRef<{ dx: number; dy: number } | null>(null);
 
   const startDrag = (e: React.PointerEvent<HTMLElement>) => {
-    if ((e.target as Element).closest("button")) return;
+    if ((e.target as Element).closest('button')) return;
     const box = e.currentTarget.parentElement!.getBoundingClientRect();
     grab.current = { dx: e.clientX - box.left, dy: e.clientY - box.top };
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -100,8 +100,8 @@ function Panel({ recorder, state }: { recorder: KnotRecorder; state: RecorderSna
           ? {
               left: place.x,
               top: place.y,
-              right: "auto",
-              bottom: "auto",
+              right: 'auto',
+              bottom: 'auto',
               maxHeight: `calc(100dvh - ${place.y + 16}px)`,
             }
           : undefined
@@ -119,7 +119,7 @@ function Panel({ recorder, state }: { recorder: KnotRecorder; state: RecorderSna
         <button
           type="button"
           className={styles.icon}
-          aria-label={folded ? "Unfold the panel" : "Fold the panel"}
+          aria-label={folded ? 'Unfold the panel' : 'Fold the panel'}
           aria-expanded={!folded}
           onClick={() => setFolded(!folded)}
         >
@@ -148,7 +148,7 @@ function Panel({ recorder, state }: { recorder: KnotRecorder; state: RecorderSna
         <Tool label="Redo (⇧⌘Z)" disabled={!idle || !state.canRedo} onClick={() => recorder.redo()}>
           <RedoIcon />
         </Tool>
-        {state.busy === "replay" ? (
+        {state.busy === 'replay' ? (
           <Tool label="Back to editing" onClick={() => recorder.stopReplay()}>
             <CloseIcon />
           </Tool>
@@ -182,7 +182,7 @@ function Panel({ recorder, state }: { recorder: KnotRecorder; state: RecorderSna
                 <li key={h.id} aria-current={h.id === state.selected}>
                   <button type="button" onClick={() => recorder.select(h.id)}>
                     Hand {i + 1} · {h.grip}
-                    {h.planned && " · planned"}
+                    {h.planned && ' · planned'}
                   </button>
                   <Tool
                     label={`Let go of hand ${i + 1}`}
@@ -199,7 +199,7 @@ function Panel({ recorder, state }: { recorder: KnotRecorder; state: RecorderSna
           {state.plan && (
             <fieldset className={styles.coords}>
               <legend>Selected hand goes to (cm)</legend>
-              {(["X", "Height", "Z"] as const).map((name, axis) => (
+              {(['X', 'Height', 'Z'] as const).map((name, axis) => (
                 <label key={name}>
                   {name}
                   <input
@@ -245,7 +245,7 @@ function Panel({ recorder, state }: { recorder: KnotRecorder; state: RecorderSna
               value={state.preset}
               disabled={!idle}
               onChange={(e) =>
-                (state.moves === 0 || confirm("Start over? The recording will be cleared.")) &&
+                (state.moves === 0 || confirm('Start over? The recording will be cleared.')) &&
                 recorder.setPreset(e.target.value)
               }
             >
@@ -257,7 +257,7 @@ function Panel({ recorder, state }: { recorder: KnotRecorder; state: RecorderSna
           <button
             type="button"
             disabled={!idle || !state.moves}
-            onClick={() => confirm("Clear the recording?") && recorder.clear()}
+            onClick={() => confirm('Clear the recording?') && recorder.clear()}
           >
             Clear and start over
           </button>
@@ -327,12 +327,12 @@ function Tool({
 }
 
 function hint(state: RecorderSnapshot): string {
-  if (state.busy === "replay") return "Replaying everything from the start.";
-  if (state.busy) return "Playing the move…";
-  if (!state.hands.length) return "Click the rope to put a hand on it.";
+  if (state.busy === 'replay') return 'Replaying everything from the start.';
+  if (state.busy) return 'Playing the move…';
+  if (!state.hands.length) return 'Click the rope to put a hand on it.';
   if (state.hands.some((h) => h.planned))
-    return "Plan more hands if you like, then press Play (Space).";
-  return "Drag a dot to move its hand, or its arrow to lift it. Click the rope for another hand.";
+    return 'Plan more hands if you like, then press Play (Space).';
+  return 'Drag a dot to move its hand, or its arrow to lift it. Click the rope for another hand.';
 }
 
 function Choice<T extends string | number>({
@@ -361,7 +361,7 @@ function Choice<T extends string | number>({
 }
 
 function StepForm({ onMark }: { onMark: (title: string) => void }) {
-  const [title, setTitle] = useState("");
+  const [title, setTitle] = useState('');
   return (
     <form
       className={styles.row}
@@ -369,7 +369,7 @@ function StepForm({ onMark }: { onMark: (title: string) => void }) {
         e.preventDefault();
         if (!title.trim()) return;
         onMark(title.trim());
-        setTitle("");
+        setTitle('');
       }}
     >
       <input

@@ -1,11 +1,11 @@
-import { describe, expect, test } from "vitest";
-import type { KnotDef, Prop } from "../knots/types";
-import { RopeSim, sampleHermite } from "./rope";
+import { describe, expect, test } from 'vitest';
+import type { KnotDef, Prop } from '../knots/types';
+import { RopeSim, sampleHermite } from './rope';
 
 const still: KnotDef = {
-  id: "still",
-  name: "Still",
-  summary: "",
+  id: 'still',
+  name: 'Still',
+  summary: '',
   ropes: [
     {
       length: 0.5,
@@ -21,8 +21,8 @@ const still: KnotDef = {
   guides: [],
 };
 
-describe("sampleHermite", () => {
-  test("passes through every key and holds still on repeated points", () => {
+describe('sampleHermite', () => {
+  test('passes through every key and holds still on repeated points', () => {
     const times = [0, 1, 2, 3];
     const pts: [number, number, number][] = [
       [0, 0, 0],
@@ -36,15 +36,15 @@ describe("sampleHermite", () => {
   });
 });
 
-describe("RopeSim", () => {
-  test("a rope lying on the table stays put and keeps its length", () => {
+describe('RopeSim', () => {
+  test('a rope lying on the table stays put and keeps its length', () => {
     const sim = new RopeSim(still);
     const before = sim.x.slice();
     for (let f = 0; f < 60; f++) sim.step();
     for (let i = 0; i < sim.x.length; i++) expect(sim.x[i]).toBeCloseTo(before[i], 4);
   });
 
-  test("is deterministic", () => {
+  test('is deterministic', () => {
     const knot: KnotDef = {
       ...still,
       guides: [{ at: 1, grab: 0, path: [{ t: 0.5, p: [0, 0.2, 0.1] }] }],
@@ -58,7 +58,7 @@ describe("RopeSim", () => {
     expect(a.x).toEqual(b.x);
   });
 
-  test("rope dropped onto itself does not pass through", () => {
+  test('rope dropped onto itself does not pass through', () => {
     // Lift the end high over the middle and let go. It may land on top or spring off, but no two
     // distant parts of the rope may ever overlap on the way.
     const knot: KnotDef = {
@@ -93,7 +93,7 @@ describe("RopeSim", () => {
   });
 });
 
-describe.each(["cylinder", "capsule"] as const)("two ropes and a %s pole", (kind) => {
+describe.each(['cylinder', 'capsule'] as const)('two ropes and a %s pole', (kind) => {
   const r = 0.01;
   const pole: Prop = { kind, a: [0.1, 0.0, 0.12], b: [0.1, 0.15, 0.12], radius: 0.02 };
   const knot: KnotDef = {
@@ -159,18 +159,18 @@ describe.each(["cylinder", "capsule"] as const)("two ropes and a %s pole", (kind
     if (Math.abs(sim.x[j * 3] + 0.15) < 0.01 && Math.abs(sim.x[j * 3 + 2]) < 0.02)
       crossing = Math.min(crossing, sim.x[j * 3 + 1]);
 
-  test("the dropped rope rests on the other without passing through", () => {
+  test('the dropped rope rests on the other without passing through', () => {
     expect(ropeGap).toBeGreaterThan(1.8 * r); // centres stay a diameter apart
     expect(ropeGap).toBeLessThan(2.4 * r); // and they did touch
     expect(crossing).toBeGreaterThan(2.5 * r); // still above the first rope at the crossing
   });
 
-  test("a rope dragged at the pole is stopped by it", () => {
+  test('a rope dragged at the pole is stopped by it', () => {
     expect(poleGap).toBeGreaterThan(0.99 * (pole.radius + r));
     expect(poleGap).toBeLessThan(pole.radius + 1.3 * r); // it did press on it
   });
 
-  test("ropes keep their own length", () => {
+  test('ropes keep their own length', () => {
     for (const [rope, def] of [
       [a, knot.ropes[0]],
       [b, knot.ropes[1]],

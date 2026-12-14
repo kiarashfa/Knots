@@ -33,12 +33,12 @@
   opacity: 0;
 }
 
-:global(html[data-theme="dark"]) .sun {
+:global(html[data-theme='dark']) .sun {
   transform: translateY(150%) rotate(90deg);
   opacity: 0;
 }
 
-:global(html[data-theme="dark"]) .moon {
+:global(html[data-theme='dark']) .moon {
   transform: none;
   opacity: 1;
 }

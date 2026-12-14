@@ -1,4 +1,4 @@
-import type { Guide, KnotDef, Prop, RopeDef, Vec3 } from "../knots/types";
+import type { Guide, KnotDef, Prop, RopeDef, Vec3 } from '../knots/types';
 
 /** Frames per second of the baked timeline. */
 export const FPS = 60;
@@ -87,7 +87,7 @@ interface GuideState {
   handsOff: boolean; // another guide takes this point when this one ends, so keep a firm grip
 }
 
-interface PropState extends Pick<Prop, "kind" | "a" | "radius"> {
+interface PropState extends Pick<Prop, 'kind' | 'a' | 'radius'> {
   u: Vec3; // unit axis
   len: number;
 }
@@ -574,7 +574,7 @@ export class RopeSim {
         let cy = s * u[1];
         let cz = s * u[2];
         let gap = radii[p];
-        if (kind === "capsule") gap += radius;
+        if (kind === 'capsule') gap += radius;
         else {
           const rx = px - t * u[0];
           const ry = py - t * u[1];

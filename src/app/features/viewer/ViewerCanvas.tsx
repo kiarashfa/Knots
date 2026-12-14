@@ -1,8 +1,8 @@
-import { useRef, useState, useSyncExternalStore } from "react";
-import { KnotViewer } from "../../../engine/render/viewer";
-import { useMountEffect } from "../../shared/hooks";
-import { ResetViewIcon } from "../../shared/ui/icons";
-import styles from "./viewer.module.css";
+import { useRef, useState, useSyncExternalStore } from 'react';
+import { KnotViewer } from '../../../engine/render/viewer';
+import { useMountEffect } from '../../shared/hooks';
+import { ResetViewIcon } from '../../shared/ui/icons';
+import styles from './viewer.module.css';
 
 /** Starts what the viewer shows; returns a cleanup. Call `onDrawn` once the first frame is on screen. */
 export type StartViewer = (viewer: KnotViewer, onDrawn: () => void) => () => void;

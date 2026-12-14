@@ -9,8 +9,23 @@
 }
 
 .mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
   font-weight: 650;
   letter-spacing: -0.01em;
+}
+
+.logo {
+  display: block;
+  flex: none;
+  border-radius: 6px;
+}
+
+/* The brand's first letter, in the primary color (the favicon's gold). */
+.initial {
+  color: var(--primary);
 }
 
 .nav {

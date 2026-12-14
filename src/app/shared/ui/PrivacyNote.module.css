@@ -1,0 +1,38 @@
+.privacy {
+  max-width: 44em;
+  margin: clamp(36px, 6vw, 72px) 0 0;
+  scroll-margin-top: 24px;
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.privacy h2 {
+  margin: 0 0 12px;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.privacy p {
+  margin: 0 0 12px;
+}
+
+.privacy strong {
+  color: var(--ink);
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration-color: var(--accent);
+}

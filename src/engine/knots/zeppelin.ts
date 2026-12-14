@@ -1,4 +1,4 @@
-import type { KnotDef, Vec3 } from "./types";
+import type { KnotDef, Vec3 } from './types';
 
 // The "6 and 9" Zeppelin bend with two ropes; the camera looks from +z, so +z is the bottom of the screen.
 // Both ends start bent into U-shaped bights round the origin: red (rope 1) comes in from the right on
@@ -44,24 +44,24 @@ const R_IN = 0.83; // red: where the U starts (top), and its bottom
 const R_LOW = R_IN + Math.PI * RR;
 
 export const zeppelin: KnotDef = {
-  id: "zeppelin",
-  name: "Zeppelin bend",
+  id: 'zeppelin',
+  name: 'Zeppelin bend',
   summary:
-    "Joins two ropes securely. It holds under heavy load and still unties easily afterwards.",
+    'Joins two ropes securely. It holds under heavy load and still unties easily afterwards.',
   ropes: [
-    { length: BLUE, radius: R, color: "#2f5fb3", start: blueStart },
+    { length: BLUE, radius: R, color: '#2f5fb3', start: blueStart },
     { length: RED, radius: R, start: redStart },
   ],
   duration: 11.7,
   // Each move starts while the one before it finishes, so the hands never all stand still.
   steps: [
-    { t: 0, title: "Bend both ends into U shapes, blue over red" },
-    { t: 0.2, title: "Red end: under its own rope, closing a loop" },
-    { t: 2.0, title: "Blue end: over its own rope, closing a loop on top" },
-    { t: 4.0, title: "Blue tail: under the near side and up through both loops" },
-    { t: 6.4, title: "Red tail: over the far side and down through both loops" },
-    { t: 8.9, title: "Pull the tails, then the standing parts, to set the knot" },
-    { t: 11.1, title: "Done: a Zeppelin bend" },
+    { t: 0, title: 'Bend both ends into U shapes, blue over red' },
+    { t: 0.2, title: 'Red end: under its own rope, closing a loop' },
+    { t: 2.0, title: 'Blue end: over its own rope, closing a loop on top' },
+    { t: 4.0, title: 'Blue tail: under the near side and up through both loops' },
+    { t: 6.4, title: 'Red tail: over the far side and down through both loops' },
+    { t: 8.9, title: 'Pull the tails, then the standing parts, to set the knot' },
+    { t: 11.1, title: 'Done: a Zeppelin bend' },
   ],
   guides: [
     // Hands hold each U where it lies, so drawing the tails round cannot drag the loops out of place.

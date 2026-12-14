@@ -1,4 +1,4 @@
-import * as THREE from "three";
+import * as THREE from 'three';
 
 const SIZE = 512;
 // One tile covers one lay length along the rope (u) and once around a strand (v). Yarns twist

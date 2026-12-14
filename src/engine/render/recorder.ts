@@ -1,5 +1,5 @@
-import * as THREE from "three";
-import type { Step, Vec3 } from "../knots/types";
+import * as THREE from 'three';
+import type { Step, Vec3 } from '../knots/types';
 import {
   PRESETS,
   formatKnot,
@@ -8,15 +8,15 @@ import {
   toGuide,
   type Recording,
   type Track,
-} from "../record/recording";
-import { MaterialFrames } from "../sim/frames";
-import { FPS, RopeSim, type Hand, type SimState } from "../sim/rope";
-import { createRopeMaterial } from "./ropeMaterial";
-import { RopeMesh } from "./ropeMesh";
-import { createPropMesh, createStage } from "./stage";
-import { NATURAL_ROPE } from "./viewer";
+} from '../record/recording';
+import { MaterialFrames } from '../sim/frames';
+import { FPS, RopeSim, type Hand, type SimState } from '../sim/rope';
+import { createRopeMaterial } from './ropeMaterial';
+import { RopeMesh } from './ropeMesh';
+import { createPropMesh, createStage } from './stage';
+import { NATURAL_ROPE } from './viewer';
 
-const STORAGE_KEY = "knot-recorder-v2";
+const STORAGE_KEY = 'knot-recorder-v2';
 const PICK_PX = 24; // how near the pointer a point of rope must be to put a hand on it
 const DOT_PX = 16; // how near a hand's dot must be to grab the dot
 const RELEASE = 0.3; // seconds a hand takes to let go, as a guide does at its last key
@@ -25,7 +25,7 @@ const LIFT_STEP = 0.005; // metres per W/S press or wheel notch
 const PICK_UP = 3; // a new hand plans to lift its point this many radii, like fingers picking it up
 const MAX_HEIGHT = 0.2;
 const UNDO_DEPTH = 200;
-const ACCENT = "#b9522c";
+const ACCENT = '#b9522c';
 const STEM = 0.09; // the selected hand's lift handle stands this far above its dot
 const HANDLE_PX = 18; // how near the lift handle's tip a press must be
 
@@ -66,7 +66,7 @@ export interface RecorderSnapshot {
   duration: number;
   speed: number;
   /** "move" while a move plays, "replay" while the whole recording plays back. */
-  busy: "move" | "replay" | null;
+  busy: 'move' | 'replay' | null;
   canUndo: boolean;
   canRedo: boolean;
   /** Where the selected hand is going, in metres. */
@@ -90,7 +90,7 @@ interface Saved {
   sim: SimState;
   hands: HandState[];
   letting: Hand[];
-  guides: Recording["guides"];
+  guides: Recording['guides'];
   steps: Step[];
   nextId: number;
 }
@@ -107,7 +107,7 @@ export class KnotRecorder {
   private readonly listeners = new Set<() => void>();
   private readonly materials = new Map<string, THREE.Material>();
   private preset = PRESETS[0].name;
-  private guides: Recording["guides"] = [];
+  private guides: Recording['guides'] = [];
   private steps: Step[] = [];
   private sim!: RopeSim;
   private live: RopeSim | null = null; // the edited simulation, set aside while a replay plays
@@ -138,10 +138,10 @@ export class KnotRecorder {
     transparent: true,
     opacity: 0.35,
   });
-  private grip: Grip = "light";
+  private grip: Grip = 'light';
   private duration = 1;
   private speed = 1;
-  private busy: RecorderSnapshot["busy"] = null;
+  private busy: RecorderSnapshot['busy'] = null;
   private move: { start: number; end: number; from: Map<HandState, Vec3> } | null = null;
   private replayEnd = 0;
   private carry = 0;
@@ -153,7 +153,7 @@ export class KnotRecorder {
   private snapshot!: RecorderSnapshot;
   private shownTime = -1;
   private version = 0;
-  private code = { version: -1, text: "" };
+  private code = { version: -1, text: '' };
 
   constructor(private readonly canvas: HTMLCanvasElement) {
     this.stage = createStage(canvas);
@@ -163,12 +163,12 @@ export class KnotRecorder {
     if (saved && saved.sim.x.length === this.sim.n * 3) this.apply(saved);
     this.publish();
     // Before the orbit controls, so a press on the rope or a dot is ours, not a turn of the view.
-    canvas.addEventListener("pointerdown", this.onDown, { capture: true });
-    canvas.addEventListener("pointermove", this.onMove);
-    canvas.addEventListener("pointerup", this.onUp);
-    canvas.addEventListener("pointercancel", this.onUp);
-    canvas.addEventListener("wheel", this.onWheel, { passive: false, capture: true });
-    window.addEventListener("keydown", this.onKey);
+    canvas.addEventListener('pointerdown', this.onDown, { capture: true });
+    canvas.addEventListener('pointermove', this.onMove);
+    canvas.addEventListener('pointerup', this.onUp);
+    canvas.addEventListener('pointercancel', this.onUp);
+    canvas.addEventListener('wheel', this.onWheel, { passive: false, capture: true });
+    window.addEventListener('keydown', this.onKey);
     this.stage.renderer.setAnimationLoop((now) => this.frame(now));
   }
 
@@ -225,7 +225,7 @@ export class KnotRecorder {
       if (last < start - 1e-6) s.track.keys.push({ t: start, p: [...s.hand.target] });
     }
     this.move = { start, end: start + seconds, from };
-    this.busy = "move";
+    this.busy = 'move';
     this.publish();
   }
 
@@ -296,13 +296,13 @@ export class KnotRecorder {
     this.live = this.sim;
     this.sim = new RopeSim(knot);
     this.replayEnd = knot.duration;
-    this.busy = "replay";
+    this.busy = 'replay';
     this.publish();
   }
 
   /** Back from a replay to where the editing was. */
   stopReplay() {
-    if (this.busy !== "replay" || !this.live) return;
+    if (this.busy !== 'replay' || !this.live) return;
     this.sim = this.live;
     this.live = null;
     this.busy = null;
@@ -311,12 +311,12 @@ export class KnotRecorder {
 
   dispose() {
     const c = this.canvas;
-    c.removeEventListener("pointerdown", this.onDown, { capture: true });
-    c.removeEventListener("pointermove", this.onMove);
-    c.removeEventListener("pointerup", this.onUp);
-    c.removeEventListener("pointercancel", this.onUp);
-    c.removeEventListener("wheel", this.onWheel, { capture: true });
-    window.removeEventListener("keydown", this.onKey);
+    c.removeEventListener('pointerdown', this.onDown, { capture: true });
+    c.removeEventListener('pointermove', this.onMove);
+    c.removeEventListener('pointerup', this.onUp);
+    c.removeEventListener('pointercancel', this.onUp);
+    c.removeEventListener('wheel', this.onWheel, { capture: true });
+    window.removeEventListener('keydown', this.onKey);
     this.stage.renderer.setAnimationLoop(null);
     this.clearScene();
     for (const m of this.materials.values()) m.dispose();
@@ -428,7 +428,7 @@ export class KnotRecorder {
   /** One frame of a playing move or replay. */
   private tick() {
     const move = this.move;
-    if (this.busy === "move" && move) {
+    if (this.busy === 'move' && move) {
       // Each hand eases from where it was to its dot, starting and stopping at rest: the curve a
       // guide follows between two keys that it holds still at.
       const t = this.sim.time + 1 / FPS;
@@ -446,7 +446,7 @@ export class KnotRecorder {
         this.busy = null;
         this.changed();
       }
-    } else if (this.busy === "replay") {
+    } else if (this.busy === 'replay') {
       this.sim.step();
       if (this.sim.time >= this.replayEnd) this.stopReplay();
     }
@@ -463,7 +463,7 @@ export class KnotRecorder {
     // Every hand: a dot where it is going, a line down to the table under it, and while it has
     // not got there, a faint dot where it is and a line between. The selected one has a bigger
     // dot and a lift handle above it.
-    const replaying = this.busy === "replay";
+    const replaying = this.busy === 'replay';
     for (const [id, m] of this.marks)
       if (replaying || !this.hands.some((s) => s.id === id)) {
         this.dots.remove(m.dot, m.ghost, m.arrow, m.drop, m.link, m.stem);
@@ -497,7 +497,7 @@ export class KnotRecorder {
     const line = () =>
       new THREE.Line(
         new THREE.BufferGeometry().setAttribute(
-          "position",
+          'position',
           new THREE.BufferAttribute(new Float32Array(6), 3),
         ),
         this.lineMaterial,
@@ -520,8 +520,8 @@ export class KnotRecorder {
   }
 
   private onKey = (e: KeyboardEvent) => {
-    if (e.target instanceof Element && e.target.closest("input, textarea, select, button")) return;
-    if ((e.metaKey || e.ctrlKey) && e.code === "KeyZ") {
+    if (e.target instanceof Element && e.target.closest('input, textarea, select, button')) return;
+    if ((e.metaKey || e.ctrlKey) && e.code === 'KeyZ') {
       e.preventDefault();
       if (e.shiftKey) this.redo();
       else this.undo();
@@ -560,7 +560,7 @@ export class KnotRecorder {
       };
       this.stage.controls.enabled = false;
       this.canvas.setPointerCapture(e.pointerId);
-      this.canvas.style.cursor = "ns-resize";
+      this.canvas.style.cursor = 'ns-resize';
       return;
     }
     let state = this.dotAt(e);
@@ -575,7 +575,7 @@ export class KnotRecorder {
     this.dragging = { state, height: state.plan[1] };
     this.stage.controls.enabled = false;
     this.canvas.setPointerCapture(e.pointerId);
-    this.canvas.style.cursor = "grabbing";
+    this.canvas.style.cursor = 'grabbing';
     this.publish();
   };
 
@@ -586,10 +586,10 @@ export class KnotRecorder {
       const selected = this.hands.find((s) => s.id === this.selected);
       this.canvas.style.cursor =
         selected && this.onHandle(e, selected)
-          ? "ns-resize"
+          ? 'ns-resize'
           : this.dotAt(e) || this.ropeAt(e) >= 0
-            ? "pointer"
-            : "";
+            ? 'pointer'
+            : '';
       return;
     }
     if (drag.lift) {
@@ -610,7 +610,7 @@ export class KnotRecorder {
     if (!this.dragging) return;
     this.dragging = null;
     this.stage.controls.enabled = true;
-    this.canvas.style.cursor = "pointer";
+    this.canvas.style.cursor = 'pointer';
     this.changed();
   };
 
@@ -754,7 +754,7 @@ export class KnotRecorder {
 }
 
 function setLine(line: THREE.Line, a: Vec3, b: Vec3) {
-  const attr = line.geometry.getAttribute("position") as THREE.BufferAttribute;
+  const attr = line.geometry.getAttribute('position') as THREE.BufferAttribute;
   attr.setXYZ(0, ...a);
   attr.setXYZ(1, ...b);
   attr.needsUpdate = true;
@@ -768,7 +768,7 @@ function radiusOf(preset: string, rope: number): number {
 
 function load(): Saved | null {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "null") as Saved | null;
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null') as Saved | null;
     return saved?.sim && Array.isArray(saved.hands) ? saved : null;
   } catch {
     return null;

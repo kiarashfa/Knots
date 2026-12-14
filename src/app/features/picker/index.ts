@@ -1,1 +1,1 @@
-export { KnotGrid } from "./KnotGrid";
+export { KnotGrid } from './KnotGrid';

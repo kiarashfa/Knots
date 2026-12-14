@@ -1,4 +1,4 @@
-import type { KnotDef } from "./types";
+import type { KnotDef } from './types';
 
 // The rope lies along x from -0.6 (standing end) to 0.9 (working end); the camera looks from +z.
 // `at` is the fraction along the rope, so a point starts at x = at * 1.5 - 0.6.
@@ -8,10 +8,10 @@ import type { KnotDef } from "./types";
 const R = 0.012;
 
 export const slipKnot: KnotDef = {
-  id: "slip-knot",
-  name: "Slip knot",
+  id: 'slip-knot',
+  name: 'Slip knot',
   summary:
-    "An overhand knot tied with a bight of the short end. A temporary stopper: one pull on the short end undoes it.",
+    'An overhand knot tied with a bight of the short end. A temporary stopper: one pull on the short end undoes it.',
   ropes: [
     {
       length: 1.5,
@@ -24,12 +24,12 @@ export const slipKnot: KnotDef = {
   ],
   duration: 9.1,
   steps: [
-    { t: 0, title: "Lay the rope out straight" },
-    { t: 0.4, title: "Make a loop: bring the short end over the standing part" },
-    { t: 3.75, title: "Fold a bight in the short end and push it under the loop" },
-    { t: 4.8, title: "Bring the bight up through the loop" },
-    { t: 5.9, title: "Pull the bight and the standing part to tighten" },
-    { t: 8.1, title: "Done: a slip knot. Pull the short end to undo it" },
+    { t: 0, title: 'Lay the rope out straight' },
+    { t: 0.4, title: 'Make a loop: bring the short end over the standing part' },
+    { t: 3.75, title: 'Fold a bight in the short end and push it under the loop' },
+    { t: 4.8, title: 'Bring the bight up through the loop' },
+    { t: 5.9, title: 'Pull the bight and the standing part to tighten' },
+    { t: 8.1, title: 'Done: a slip knot. Pull the short end to undo it' },
   ],
   guides: [
     // Phase 1: one hand carries the end round the far side and over the rope towards the camera, then

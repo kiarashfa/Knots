@@ -1,4 +1,4 @@
-import type { Guide, KnotDef, Vec3 } from "./types";
+import type { Guide, KnotDef, Vec3 } from './types';
 
 // The poacher's knot (double overhand noose); the camera looks from +z, so +z is the bottom of the screen.
 // The rope starts as a bight: the standing part (S) runs along z = SZ from S0 to the bight's tip
@@ -82,18 +82,18 @@ const lift = (at: number, x: number, z: number, grab: number, times: number[]): 
 const W1 = CORNER + 0.03; // x where the end passes under both strands: close to the turn over S, so the wrap is tight
 
 export const poachersKnot: KnotDef = {
-  id: "poachers-knot",
+  id: 'poachers-knot',
   name: "Poacher's knot",
   summary:
-    "A double overhand noose: a loop that slides shut under load and grips hard. Good for snares and lashing.",
+    'A double overhand noose: a loop that slides shut under load and grips hard. Good for snares and lashing.',
   ropes: [{ length: LENGTH, radius: R, start }],
   duration: 11.94,
   steps: [
-    { t: 0, title: "Make a bight and lay the end over the standing part" },
-    { t: 0.3, title: "Bring the end under both strands and pull it snug" },
-    { t: 3.37, title: "Wrap again beside it: over both strands, then under both" },
-    { t: 8.02, title: "Push the wraps together, then tuck the end back through both to the left" },
-    { t: 10.32, title: "Pull the bight one way and both ends the other to tighten" },
+    { t: 0, title: 'Make a bight and lay the end over the standing part' },
+    { t: 0.3, title: 'Bring the end under both strands and pull it snug' },
+    { t: 3.37, title: 'Wrap again beside it: over both strands, then under both' },
+    { t: 8.02, title: 'Push the wraps together, then tuck the end back through both to the left' },
+    { t: 10.32, title: 'Pull the bight one way and both ends the other to tighten' },
     { t: 11.23, title: "Done: a poacher's knot" },
   ],
   guides: [

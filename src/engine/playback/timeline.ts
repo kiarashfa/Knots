@@ -1,6 +1,6 @@
-import type { KnotDef } from "../knots/types";
-import { firstFrame, frameCount, type BakeChunk } from "../sim/bake";
-import { FPS, knotPhysics, particleCount, type RopePhysics } from "../sim/rope";
+import type { KnotDef } from '../knots/types';
+import { firstFrame, frameCount, type BakeChunk } from '../sim/bake';
+import { FPS, knotPhysics, particleCount, type RopePhysics } from '../sim/rope';
 
 /**
  * Baked frames of one knot. The simulation fills it from a worker while the user
@@ -27,8 +27,8 @@ export class Timeline {
     this.frames = new Float32Array(this.total * this.n * 3);
     this.normals = new Float32Array(this.total * this.n * 3);
     this.out = { positions: new Float32Array(this.n * 3), normals: new Float32Array(this.n * 3) };
-    const worker = (this.worker = new Worker(new URL("../sim/worker.ts", import.meta.url), {
-      type: "module",
+    const worker = (this.worker = new Worker(new URL('../sim/worker.ts', import.meta.url), {
+      type: 'module',
     }));
     const store = ({ start, frames, normals }: BakeChunk) => {
       this.frames.set(frames, start * this.n * 3);

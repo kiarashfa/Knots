@@ -1,4 +1,4 @@
-import type { KnotDef } from "./types";
+import type { KnotDef } from './types';
 
 // The rope lies along x from -0.55 (standing end) to 1.25 (working end); the camera looks from +z.
 // On screen, +z is the near side and -z the far side. A point starts at x = at * 1.8 - 0.55.
@@ -11,10 +11,10 @@ const LENGTH = 1.8;
 const LIFT = 0.06; // a strand held up so the end can pass under it
 
 export const bowline: KnotDef = {
-  id: "bowline",
-  name: "Bowline",
+  id: 'bowline',
+  name: 'Bowline',
   summary:
-    "A fixed loop at the end of a rope that will not slip or jam, and unties easily after a load.",
+    'A fixed loop at the end of a rope that will not slip or jam, and unties easily after a load.',
   ropes: [
     {
       length: LENGTH,
@@ -27,14 +27,14 @@ export const bowline: KnotDef = {
   ],
   duration: 18,
   steps: [
-    { t: 0, title: "Lay the rope out straight" },
-    { t: 0.4, title: "Make a small loop, with the working side on top" },
-    { t: 3.4, title: "Swing the end round to form the eye" },
-    { t: 7, title: "Bring the end up through the small loop from underneath" },
-    { t: 9.6, title: "Take it round behind the standing part" },
-    { t: 11.9, title: "Go back down through the small loop" },
-    { t: 14.5, title: "Hold the tail against the eye and pull the standing part" },
-    { t: 17.4, title: "Done: a bowline" },
+    { t: 0, title: 'Lay the rope out straight' },
+    { t: 0.4, title: 'Make a small loop, with the working side on top' },
+    { t: 3.4, title: 'Swing the end round to form the eye' },
+    { t: 7, title: 'Bring the end up through the small loop from underneath' },
+    { t: 9.6, title: 'Take it round behind the standing part' },
+    { t: 11.9, title: 'Go back down through the small loop' },
+    { t: 14.5, title: 'Hold the tail against the eye and pull the standing part' },
+    { t: 17.4, title: 'Done: a bowline' },
   ],
   guides: [
     // Holds the standing part down; once the end is round it, pulling the end would swing it about.

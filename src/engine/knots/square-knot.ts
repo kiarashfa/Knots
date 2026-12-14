@@ -1,4 +1,4 @@
-import type { KnotDef, Vec3 } from "./types";
+import type { KnotDef, Vec3 } from './types';
 
 // The square (reef) knot joining two ropes, tied through a bight; the camera looks from +z, so +z is
 // the bottom of the screen. Both ropes start straight: tan (rope 1) from the right, its end reaching
@@ -28,22 +28,22 @@ const T_RIM = 0.85; // tan: where the C starts (near leg at x = 0)
 const T_FAR = T_RIM + Math.PI * W; // and where the far leg starts
 
 export const squareKnot: KnotDef = {
-  id: "square-knot",
-  name: "Square knot",
+  id: 'square-knot',
+  name: 'Square knot',
   summary:
-    "Also called the reef knot. Ties two ends together snugly, for bundles, bandages and sail reefing; not for loads that matter.",
+    'Also called the reef knot. Ties two ends together snugly, for bundles, bandages and sail reefing; not for loads that matter.',
   ropes: [
-    { length: BLUE, radius: R, color: "#2f5fb3", start: blueStart },
+    { length: BLUE, radius: R, color: '#2f5fb3', start: blueStart },
     { length: TAN, radius: R, start: tanStart },
   ],
   duration: 13.9,
   steps: [
-    { t: 0, title: "Fold the tan end back into a C" },
+    { t: 0, title: 'Fold the tan end back into a C' },
     { t: 2.6, title: "Blue end: in under the C's curve and out over its near leg" },
-    { t: 5.2, title: "Blue end: under both legs of the C" },
-    { t: 7.3, title: "Blue end: back over the far leg and down through the C" },
-    { t: 9.9, title: "Pull the ends, then the standing parts, to set the knot" },
-    { t: 13.3, title: "Done: a square knot" },
+    { t: 5.2, title: 'Blue end: under both legs of the C' },
+    { t: 7.3, title: 'Blue end: back over the far leg and down through the C' },
+    { t: 9.9, title: 'Pull the ends, then the standing parts, to set the knot' },
+    { t: 13.3, title: 'Done: a square knot' },
   ],
   guides: [
     // Tan's end leads the fold to the right along the far side; the curve rolls along behind it and

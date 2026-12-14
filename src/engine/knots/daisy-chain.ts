@@ -1,4 +1,4 @@
-import type { Guide, KnotDef } from "./types";
+import type { Guide, KnotDef } from './types';
 
 // The rope lies along x from -0.55 (left end) to 2.95 (working end); the camera looks from +z.
 // Points are named by their distance from the left end, `A(s)`, so a point starts at x = s - 0.55.
@@ -54,10 +54,10 @@ function link(
 }
 
 export const daisyChain: KnotDef = {
-  id: "daisy-chain",
-  name: "Daisy chain",
+  id: 'daisy-chain',
+  name: 'Daisy chain',
   summary:
-    "A chain of loops, each pulled through the last. Shortens a long rope for storage and comes undone with one pull once the end is freed.",
+    'A chain of loops, each pulled through the last. Shortens a long rope for storage and comes undone with one pull once the end is freed.',
   ropes: [
     {
       length: L,
@@ -70,18 +70,18 @@ export const daisyChain: KnotDef = {
   ],
   duration: 32,
   steps: [
-    { t: 0, title: "Lay the rope out straight" },
-    { t: 0.4, title: "Make a loop" },
+    { t: 0, title: 'Lay the rope out straight' },
+    { t: 0.4, title: 'Make a loop' },
     {
       t: 3.9,
-      title: "Lay a bight of the long part over the loop and tuck it out under the far side",
+      title: 'Lay a bight of the long part over the loop and tuck it out under the far side',
     },
-    { t: 5.6, title: "Pull the short end to close the noose" },
-    { t: 6.8, title: "Turn the bight to point along the rope" },
-    { t: 8.4, title: "Pull a bight of the long part up through the loop" },
-    { t: 12.1, title: "Repeat: pull the next bight up through the newest loop" },
-    { t: 26.6, title: "Pass the end through the last loop to lock the chain" },
-    { t: 30.6, title: "Done: a daisy chain. Free the end and pull it to undo the chain" },
+    { t: 5.6, title: 'Pull the short end to close the noose' },
+    { t: 6.8, title: 'Turn the bight to point along the rope' },
+    { t: 8.4, title: 'Pull a bight of the long part up through the loop' },
+    { t: 12.1, title: 'Repeat: pull the next bight up through the newest loop' },
+    { t: 26.6, title: 'Pass the end through the last loop to lock the chain' },
+    { t: 30.6, title: 'Done: a daisy chain. Free the end and pull it to undo the chain' },
   ],
   guides: [
     // Hold the rope where the loop will cross, and lift it a little so the other side can pass under.

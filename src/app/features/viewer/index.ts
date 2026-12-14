@@ -1,1 +1,1 @@
-export { ResetViewButton, ViewerCanvas, type StartViewer } from "./ViewerCanvas";
+export { ResetViewButton, ViewerCanvas, type StartViewer } from './ViewerCanvas';

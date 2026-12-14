@@ -1,8 +1,8 @@
-import { knots } from "../knots";
-import type { Guide, GuideKey, KnotDef, Prop, RopeDef, Step, Vec3 } from "../knots/types";
+import { knots } from '../knots';
+import type { Guide, GuideKey, KnotDef, Prop, RopeDef, Step, Vec3 } from '../knots/types';
 
 const R = 0.012;
-const BLUE = "#2f5fb3";
+const BLUE = '#2f5fb3';
 /** Seconds between the keys a moving hand records. */
 export const KEY_EVERY = 0.1;
 
@@ -35,10 +35,10 @@ function bight(from: number, apex: number, end: number, half: number): RopeDef {
 }
 
 export const PRESETS: Preset[] = [
-  { name: "Straight rope, 1.2 m", ropes: [straight(-0.6, 0.6)] },
-  { name: "Straight rope, 2 m", ropes: [straight(-0.9, 1.1)] },
-  { name: "Bight", ropes: [bight(-0.9, 0.2, -0.45, 0.05)] },
-  { name: "Two ropes", ropes: [straight(-0.7, 0.5, 0.06, BLUE), straight(-0.5, 0.7, -0.06)] },
+  { name: 'Straight rope, 1.2 m', ropes: [straight(-0.6, 0.6)] },
+  { name: 'Straight rope, 2 m', ropes: [straight(-0.9, 1.1)] },
+  { name: 'Bight', ropes: [bight(-0.9, 0.2, -0.45, 0.05)] },
+  { name: 'Two ropes', ropes: [straight(-0.7, 0.5, 0.06, BLUE), straight(-0.5, 0.7, -0.06)] },
   ...knots.map((k) => ({ name: `Start of ${k.name}`, ropes: k.ropes, props: k.props })),
 ];
 
@@ -96,11 +96,11 @@ export function knotOf(recording: Recording): KnotDef {
   const { ropes, props } = presetOf(recording);
   const end = Math.max(0, ...recording.guides.map((g) => g.path[g.path.length - 1].t));
   const steps = [...recording.steps].sort((a, b) => a.t - b.t);
-  if (!steps.length || steps[0].t > 0) steps.unshift({ t: 0, title: "Start" });
+  if (!steps.length || steps[0].t > 0) steps.unshift({ t: 0, title: 'Start' });
   return {
-    id: "recorded",
-    name: "Recorded knot",
-    summary: "",
+    id: 'recorded',
+    name: 'Recorded knot',
+    summary: '',
     ropes,
     ...(props ? { props } : {}),
     duration: round(end + 0.6, 1),
@@ -112,10 +112,10 @@ export function knotOf(recording: Recording): KnotDef {
 /** The knot as TypeScript for a file in src/engine/knots: points and keys on one line each. */
 export function formatKnot(knot: KnotDef): string {
   const json = JSON.stringify(knot, null, 2)
-    .replace(/\[\s+(-?[\d.e-]+),\s+(-?[\d.e-]+),\s+(-?[\d.e-]+)\s+\]/g, "[$1, $2, $3]")
+    .replace(/\[\s+(-?[\d.e-]+),\s+(-?[\d.e-]+),\s+(-?[\d.e-]+)\s+\]/g, '[$1, $2, $3]')
     .replace(/\{\s+"t": ([\d.]+)(?:,\s+"p": (\[[^\]]+\]))?\s+\}/g, (_, t, p) =>
       p ? `{ t: ${t}, p: ${p} }` : `{ t: ${t} }`,
     )
-    .replace(/"(\w+)":/g, "$1:");
+    .replace(/"(\w+)":/g, '$1:');
   return `import type { KnotDef } from "./types";\n\nexport const recorded: KnotDef = ${json};\n`;
 }
