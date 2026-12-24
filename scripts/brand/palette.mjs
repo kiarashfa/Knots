@@ -1,5 +1,5 @@
 // The brand colors, read from the one place they are written: the tokens at the top of
-// src/app/styles/global.css. Change a color there and rerun `pnpm brand` and `pnpm brand:icons`.
+// src/app/styles/global.css. Change a color there and rerun `pnpm brand`.
 import { readFileSync } from 'node:fs';
 
 const css = readFileSync(new URL('../../src/app/styles/global.css', import.meta.url), 'utf8');

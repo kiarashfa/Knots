@@ -13,7 +13,7 @@ export function SiteHeader() {
   return (
     <header className={styles.header}>
       <Link className={styles.mark} to="/">
-        <img className={styles.logo} src={assetPath('favicon.svg')} alt="" width={24} height={24} />
+        <img className={styles.logo} src={assetPath('favicon.svg')} alt="" width={28} height={28} />
         <span>
           <span className={styles.initial}>{SITE_NAME.charAt(0)}</span>
           {SITE_NAME.slice(1)}

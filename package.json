@@ -17,7 +17,6 @@
     "test": "vitest run",
     "test:e2e": "playwright test --config tests/e2e/playwright.config.ts",
     "brand": "node scripts/brand/brand.ts",
-    "brand:icons": "node scripts/brand/icons.mjs",
     "thumbs": "node tools/thumbs.mjs",
     "baked": "vite tools --port 5178",
     "build:sitemap": "node scripts/make-sitemap.mjs build/client"

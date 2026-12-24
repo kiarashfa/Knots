@@ -20,7 +20,6 @@
 .logo {
   display: block;
   flex: none;
-  border-radius: 6px;
 }
 
 /* The brand's first letter, in the primary color (the favicon's gold). */

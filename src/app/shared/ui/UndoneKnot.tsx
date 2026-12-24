@@ -1,6 +1,6 @@
 /**
- * The not-found picture: the site's trefoil knot, undone. Drawn with the same geometry as the icon
- * (scripts/brand/mark.mjs): the rope is cut in one arc and both ends fray. The gaps at crossings take
+ * The not-found picture: the site's trefoil knot, undone. The rope of the
+ * overhand knot is cut in one arc and both ends fray. The gaps at crossings take
  * the page colour, so it works in the light and dark theme; the rope itself keeps its fixed tan.
  */
 const BASE =
